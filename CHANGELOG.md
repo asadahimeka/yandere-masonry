@@ -1,3 +1,7 @@
+## v0.39.2
+
+- feat: 新增 4kup.net、jrants.com、xxiav.com、ikanins.com、nvshenji.xyz、hotgirl.asia、aagfans.net、buondua.com、lovecutes.com、taotu.org、photos18.com、emonl.com、gravureprincess.date、foamgirl.net、cydmyz.com、hotgirlchina.com、8se.me、nlegs.com、cosblay.com 共 19 个站点适配（列表与详情）
+
 ## v0.39.1
 
 - feat: 新增 wallhaven.cc、cin.wtf、nanairo.co、galleryepic.com、shaonvzhi.top、dimtown.com、misskon.com、wnacg.com、hentaigamecg、gsbooru 站点适配
