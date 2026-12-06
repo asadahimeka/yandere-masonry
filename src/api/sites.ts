@@ -262,6 +262,193 @@ const MANUAL_SITES: SiteRegistration[] = [
     sampleDownload: true,
     match: ['https://gsbooru.org/*'],
   },
+  // WP 图集站：列表 18 条/页（`/page/N`），搜索 `?s=` 可与页码叠加；www 301 到裸域，故只登记裸域
+  {
+    key: '4kup.net',
+    hosts: ['4kup.net'],
+    navHost: '4kup.net',
+    title: '4kup',
+    pageLimit: 18,
+    match: ['https://4kup.net/*'],
+  },
+  // WP 图集站：列表 30 条/页，图床在 m{N}.jrants.com；REST 关闭，详情走 HTML 解析
+  {
+    key: 'jrants.com',
+    hosts: ['jrants.com', 'www.jrants.com'],
+    navHost: 'jrants.com',
+    title: '青年美圖',
+    pageLimit: 30,
+    match: ['https://jrants.com/*', 'https://www.jrants.com/*'],
+  },
+  // WP 图集站：列表 40 条/页（timthumb 280×210 缩略），裸域 301 到 www，故只登记 www
+  {
+    key: 'www.xxiav.com',
+    hosts: ['www.xxiav.com'],
+    navHost: 'www.xxiav.com',
+    title: 'XXIAV寫真館',
+    pageLimit: 40,
+    match: ['https://www.xxiav.com/*'],
+  },
+  // WP 空壳站：HTML 无正文，列表与详情全走 REST 20 条/页；帖子 slug 形如 /k2slt1/
+  {
+    key: 'ikanins.com',
+    hosts: ['www.ikanins.com'],
+    navHost: 'www.ikanins.com',
+    title: 'Ikanins',
+    pageLimit: 20,
+    match: ['https://www.ikanins.com/*', 'https://ikanins.com/*'],
+  },
+  // PbootCMS：分类 /cos/、/tiefen/…，`_N` 后缀翻页 20 条/页，搜索 /search/?keyword=
+  {
+    key: 'nvshenji.xyz',
+    hosts: ['nvshenji.xyz'],
+    navHost: 'nvshenji.xyz',
+    title: '女神集',
+    pageLimit: 20,
+    match: ['https://nvshenji.xyz/*'],
+  },
+  // WP PsyPlay：列表 48 条/页，?s= 搜索返回 500 故关 tagSearch；详情 ?num= 内页分页
+  {
+    key: 'hotgirl.asia',
+    hosts: ['hotgirl.asia'],
+    navHost: 'hotgirl.asia',
+    title: 'HotGirl.asia',
+    pageLimit: 48,
+    tagSearch: false,
+    match: ['https://hotgirl.asia/*'],
+  },
+  // Flatsome 落地页 + /gallery-m/ 真列表；搜索 ?s= 可用；Photon 图床 ?ssl=1 全尺寸
+  {
+    key: 'aagfans.net',
+    hosts: ['aagfans.net'],
+    navHost: 'aagfans.net',
+    title: 'AAG Fans',
+    pageLimit: 40,
+    match: ['https://aagfans.net/*'],
+  },
+  // 自建 CMS：/?start= 偏移翻页 20 条/页，无站内搜索（tagSearch: false）
+  {
+    key: 'buondua.com',
+    hosts: ['buondua.com'],
+    navHost: 'buondua.com',
+    title: 'Buondua',
+    pageLimit: 20,
+    tagSearch: false,
+    match: ['https://buondua.com/*'],
+  },
+  // 自建 CMS：列表 16 条/页（首页翻页落到 /sort/new/）；搜索页靠 JS 渲染故关 tagSearch
+  {
+    key: 'lovecutes.com',
+    hosts: ['www.lovecutes.com', 'lovecutes.com'],
+    navHost: 'www.lovecutes.com',
+    title: 'LoveCutes',
+    pageLimit: 16,
+    tagSearch: false,
+    match: ['https://www.lovecutes.com/*', 'https://lovecutes.com/*'],
+  },
+  // 静态生成站：首页=最新页，翻页 ./page-N.html 编号递减；无搜索
+  {
+    key: 'taotu.org',
+    hosts: ['taotu.org'],
+    navHost: 'taotu.org',
+    title: '套图网',
+    pageLimit: 42,
+    tagSearch: false,
+    match: ['https://taotu.org/*'],
+  },
+  // 自建 CMS：列表 100 条/页（?page=N），搜索 ?search=；详情 avif 原图一次给全
+  {
+    key: 'www.photos18.com',
+    hosts: ['www.photos18.com', 'photos18.com'],
+    navHost: 'www.photos18.com',
+    title: 'Photos18',
+    pageLimit: 100,
+    match: ['https://www.photos18.com/*', 'https://photos18.com/*'],
+  },
+  // WP begin 主题：列表 20 条/页；?s= 搜索 500 故关 tagSearch
+  {
+    key: 'www.emonl.com',
+    hosts: ['www.emonl.com', 'emonl.com'],
+    navHost: 'www.emonl.com',
+    title: '檸檬皮',
+    pageLimit: 20,
+    tagSearch: false,
+    match: ['https://www.emonl.com/*', 'https://emonl.com/*'],
+  },
+  // Blogger 站：列表/标签搜索全走 feed JSON（30 条/页，start-index 偏移），
+  // 详情图在 feed content 里一次给全；无 www 变体
+  {
+    key: 'idol.gravureprincess.date',
+    hosts: ['idol.gravureprincess.date'],
+    navHost: 'idol.gravureprincess.date',
+    title: 'Gravure Princess',
+    pageLimit: 30,
+    match: ['https://idol.gravureprincess.date/*'],
+  },
+  // WP CX-UDY 预览站：列表 20 条/页（?s= 搜索可用）；详情 _N.html 内页分页，
+  // 只给预览图（主体是网盘包）；Download 分类帖无预览（detail 返回空）；无 www 变体
+  {
+    key: 'foamgirl.net',
+    hosts: ['foamgirl.net'],
+    navHost: 'foamgirl.net',
+    title: 'FoamGirl',
+    pageLimit: 20,
+    partialSupport: true,
+    match: ['https://foamgirl.net/*'],
+  },
+  // WP 资源站（预览站）：列表 /page/N（无尾斜杠）20 条/页，搜索 /search/词（翻页无效）；
+  // 详情 post-content 内联图直出，有几张算几张
+  {
+    key: 'cydmyz.com',
+    hosts: ['cydmyz.com'],
+    navHost: 'cydmyz.com',
+    title: 'ACG资源网',
+    pageLimit: 20,
+    partialSupport: true,
+    match: ['https://cydmyz.com/*'],
+  },
+  // WP 博客（预览站）：列表白名单接管（/、/page/N、/category|tag/…），?s= 与 /tag/ 都可用；
+  // 详情 photo-gallery 一次给全（无内页分页）
+  {
+    key: 'hotgirlchina.com',
+    hosts: ['hotgirlchina.com'],
+    navHost: 'hotgirlchina.com',
+    title: 'Hot Girl China',
+    pageLimit: 30,
+    partialSupport: true,
+    match: ['https://hotgirlchina.com/*'],
+  },
+  // xchina 套图聚合站：只接管列表 /photos/N.html（首页是导航页）；详情内页分页，
+  // 预览 600 宽 webp、原图 {N}.jpg；CF 挑战在无头浏览器会卡住，真实浏览器自动通过
+  {
+    key: '8se.me',
+    hosts: ['8se.me', 'tw.8se.me'],
+    navHost: '8se.me',
+    title: '8色人体',
+    pageLimit: 12,
+    tagSearch: false,
+    match: ['https://8se.me/*', 'https://tw.8se.me/*'],
+  },
+  // ASP.NET 写真站：列表 / 30 套/页（缩略 base64 内嵌），翻页 /model/N.html；
+  // 另有 /photo/N.html 入口；无搜索；原图每张一页 HTML（base64 webp），流量重但可行
+  {
+    key: 'www.nlegs.com',
+    hosts: ['www.nlegs.com'],
+    navHost: 'www.nlegs.com',
+    title: 'Nlegs',
+    pageLimit: 30,
+    tagSearch: false,
+    match: ['https://www.nlegs.com/*'],
+  },
+  // WP GeneratePress：列表 32 篇/页，详情 c1 域原图一次给全；?s= 404 故搜索走 REST
+  {
+    key: 'cosblay.com',
+    hosts: ['cosblay.com', 'www.cosblay.com'],
+    navHost: 'cosblay.com',
+    title: 'CosBlay',
+    pageLimit: 32,
+    match: ['https://cosblay.com/*', 'https://www.cosblay.com/*'],
+  },
 ]
 
 /**

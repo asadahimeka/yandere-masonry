@@ -69,6 +69,44 @@ export const siteActions: api.SiteAdapter[] = [
   api.hentaigamecg.album,
   // gsbooru：单图 booru，列表 20 条/页，详情页的 JSON-LD 一次给全原图/宽高/标签
   api.gsbooru,
+  // 4kup：WP 图集站，列表 18 条/页（blogger 图床），详情吃 `.entry-content` 全量图并升 s0 原档
+  api.fourKup,
+  // jrants：WP 图集站（REST 关闭，走 HTML），列表 30 条/页，详情 `.entry-content` 全量图
+  api.jrants,
+  // xxiav：WP 图集站，列表 40 条/页（timthumb 缩略），详情 `article .single-content` 全量图
+  api.xxiav,
+  // ikanins：WP 空壳站（正文全靠 JS 渲染），列表与详情都走 REST
+  api.ikanins,
+  // nvshenji：PbootCMS，分类 `_N` 后缀翻页，详情按 alt="…第N张图片" 过滤正文
+  api.nvshenji,
+  // hotgirl：WP PsyPlay，列表 48 条/页，详情 `?num=N` 内页翻页取全 blogger 代理原图
+  api.hotgirl,
+  // aagfans：Flatsome + Photon，列表固定 /gallery-m/，详情 HTML 图换 ?ssl=1 全尺寸
+  api.aagfans,
+  // buondua：偏移翻页 /?start=N，详情 ( Page N / M ) 内页分页取全
+  api.buondua,
+  // lovecutes：列表 16 条/页，详情 /article/{id}/page/N/ 分页摊开全图集
+  api.lovecutes,
+  // taotu：静态生成站，首页=最新页、页码递减；列表 42 条/页，详情 data-fancybox 全图
+  api.taotu,
+  // photos18：自建 CMS，列表 100 条/页，详情 img.photos18.com avif 原图一次给全
+  api.photos18,
+  // emonl：WP begin 主题（REST 关闭），列表 20 条/页，详情 .entry-content cdn 直出
+  api.emonl,
+  // gravureprincess：Blogger 站，列表/详情/标签搜索全走 feed JSON，原图图床 s0 档
+  api.gravureprincess,
+  // foamgirl：WP CX-UDY 主题（预览站），列表 20 条/页，详情 _N.html 内页分页收预览图
+  api.foamgirl,
+  // cydmyz：WP 资源站（预览站），列表 /page/N（无尾斜杠），详情 post-content 内联图直出
+  api.cydmyz,
+  // hotgirlchina：WP 博客（预览站），列表白名单接管，详情 photo-gallery 一次给全
+  api.hotgirlchina,
+  // 8se：xchina 套图聚合站，列表 /photos/N.html，详情内页分页 + 图床 {N}.jpg 原图
+  api.eightSe,
+  // nlegs：ASP.NET 站，缩略与原图全部 base64 内嵌（原图每张一页 HTML）
+  api.nlegs,
+  // cosblay：WP GeneratePress 写真站，列表 32 篇/页，详情 c1 域原图，搜索走 REST
+  api.cosblay,
   { is: () => true, posts: async () => [] },
 ]
 

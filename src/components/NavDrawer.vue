@@ -201,6 +201,8 @@ function handleLink(link: string) {
   if (link.includes('hentaigamecg')) return 'https://hentaigamecg.com/?_wf=1'
   // gsbooru 的 `/` 是落地页，帖子列表在 `/posts`
   if (link.includes('gsbooru')) return 'https://gsbooru.org/posts?_wf=1'
+  // 8se.me 首页是导航页，只接管 /photos/{N}.html，侧边栏直达列表第 1 页
+  if (link.includes('8se.me')) return 'https://8se.me/photos/1.html?_wf=1'
   return `https://${link}`
 }
 

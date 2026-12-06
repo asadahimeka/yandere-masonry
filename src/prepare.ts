@@ -191,6 +191,144 @@ const isGsbooruNonListPath = /^gsbooru\.org$/.test(location.hostname)
   && !/^\/posts\/?$/.test(location.pathname)
 
 /**
+ * 4kup 的帖子是 `/{slug}/`（单段路径，排除 `page`），列表是 `/`、`/page/N/`、`?s=`；
+ * 形态与 `src/api/4kup.ts` 的 `POST_PATH_RE` 一致。
+ */
+const is4kupNonListPath = /^4kup\.net$/.test(location.hostname)
+  && /^\/(?!page(?:\/\d+)?\/?$)[^/]+\/?$/.test(location.pathname)
+
+/**
+ * jrants 的帖子是 `/{14 位数字}.html`，其余都是列表；
+ * 形态与 `src/api/jrants.ts` 的 `POST_PATH_RE` 一致。
+ */
+const isJrantsNonListPath = /(^|\.)jrants\.com$/.test(location.hostname)
+  && /^\/\d+\.html(?:\/\d+)?\/?$/.test(location.pathname)
+
+/**
+ * xxiav 的帖子是 `/html/{年}/{月}/{id}.html`，其余都是列表；
+ * 形态与 `src/api/xxiav.ts` 的 `POST_PATH_RE` 一致。
+ */
+const isXxiavNonListPath = /^www\.xxiav\.com$/.test(location.hostname)
+  && /^\/html\/\d{4}\/[^/]+\/\d+\.html(?:\/\d+)?\/?$/.test(location.pathname)
+
+/**
+ * ikanins 的帖子是 `/{slug}/`（排除栏目 `/meinv/`、`/week/`）；站点 HTML 是空壳，
+ * 帖子页同样原样留给站点自己的 JS 渲染。
+ * 形态与 `src/api/ikanins.ts` 的 `POST_PATH_RE` 一致。
+ */
+const isIkaninsNonListPath = /(^|\.)ikanins\.com$/.test(location.hostname)
+  && /^\/(?!meinv\/?$|week\/?$|page\/)[^/]+\/?$/.test(location.pathname)
+
+/**
+ * nvshenji 的帖子是 `/数字.html`；分类 `/cos/` 与搜索页 `/search/` 都是列表。
+ * 形态与 `src/api/nvshenji.ts` 的 `POST_PATH_RE` 一致。
+ */
+const isNvshenjiNonListPath = /^nvshenji\.xyz$/.test(location.hostname)
+  && /^\/\d+\.html$/.test(location.pathname)
+
+/**
+ * hotgirl.asia 的帖子是 `/{slug}/`；栏目 `/genre/`、标签、WP 系统路径都是列表。
+ * 形态与 `src/api/hotgirl.ts` 的 `POST_PATH_RE` 一致。
+ */
+const isHotgirlNonListPath = /^hotgirl\.asia$/.test(location.hostname)
+  && /^\/(?!page\/|genre\/|tag\/|category\/|author\/|wp-json|wp-admin|20\d\d\/)[^/?]+\/?$/.test(location.pathname)
+
+/**
+ * aagfans 的帖子是 `/{slug}/`；首页是落地页（同列表接管，但内容按 /gallery-m/ 处理），
+ * 其余已知栏目路径是列表。
+ * 形态与 `src/api/aagfans.ts` 的 `POST_PATH_RE` 一致。
+ */
+const isAagfansNonListPath = /^aagfans\.net$/.test(location.hostname)
+  && /^\/(?!gallery-m\/?$|gallery\/|video\/|leaks\/?$|adults-only-18\/?$|studio-lists\/?$|pay-per-post\/?$|secret-photosets\/?$|korean-model-lists\/?$|profile-m\/?$|login\/?$|logout-m\/?$|vote\/?$|contact\/?$|register\/?$|page\/|tag\/|category\/|author\/|wp-json|wp-admin|cart|my-account|checkout|\?)[^/?]+\/?$/.test(location.pathname)
+
+/**
+ * buondua 的帖子是 `/{slug}-{数字id}`；`/tag/`、`/hot`、`/collection` 都是列表。
+ * 形态与 `src/api/buondua.ts` 的 `POST_PATH_RE` 一致。
+ */
+const isBuonduaNonListPath = /^buondua\.com$/.test(location.hostname)
+  && /^\/[a-z0-9-]+-\d{3,}\/?$/.test(location.pathname)
+
+/**
+ * lovecutes 的帖子是 `/article/{id}/`（含 /page/N/ 内页）；语言前缀 `/en/` 等留给站点。
+ * 形态与 `src/api/lovecutes.ts` 的 `POST_PATH_RE` 一致。
+ */
+const isLovecutesNonListPath = /(^|\.)lovecutes\.com$/.test(location.hostname)
+  && /^\/article\/\d+\/(?:page\/\d+\/?)?$/.test(location.pathname)
+
+/**
+ * taotu 的帖子是 `/{栏目}/{系列}/{NNNNN-slug}/`（≥2 段路径）；
+ * 列表 `/`、`/popular/`、`/page-N.html` 都是 ≤1 段。
+ * 形态与 `src/api/taotu.ts` 的 `POST_PATH_RE` 一致。
+ */
+const isTaotuNonListPath = /^taotu\.org$/.test(location.hostname)
+  && /^\/[^/]+\/[^/]+\/(?:[^/]+\/)?$/.test(location.pathname)
+
+/**
+ * photos18 的帖子是 `/v/{id}`（id 大小写混合）；根路径与 `/sort/…` 都是列表。
+ * 形态与 `src/api/photos18.ts` 的 `POST_PATH_RE` 一致。
+ */
+const isPhotos18NonListPath = /(^|\.)photos18\.com$/.test(location.hostname)
+  && /^\/v\/[a-z0-9]+\/?$/i.test(location.pathname)
+
+/**
+ * emonl 的帖子是 `/{id}.html`；WP 翻页 `/page/N/` 与语言前缀 `/zh/`、`/en/` 都是列表。
+ * 形态与 `src/api/emonl.ts` 的 `POST_PATH_RE` 一致。
+ */
+const isEmonlNonListPath = /(^|\.)emonl\.com$/.test(location.hostname)
+  && /^\/\d+\.html\/?$/.test(location.pathname)
+
+/**
+ * idol.gravureprincess 的帖子是 `/{年}/{月}/{slug}.html`；Blogger feed 与静态页
+ * 留给站点自己，其余（首页、label 搜索、归档）都是列表。
+ * 形态与 `src/api/gravureprincess.ts` 的 `POST_PATH_RE` 一致。
+ */
+const isGravureprincessNonListPath = /^idol\.gravureprincess\.date$/.test(location.hostname)
+  && (/^\/20\d\d\/\d{2}\/[^/]+\.html$/.test(location.pathname) || /^\/(?:feeds|p)\//.test(location.pathname))
+
+/**
+ * foamgirl 的帖子是 `/{id}.html`（内页 `/{id}_N.html`）；栏目页与 `/page/N/` 都是列表。
+ * 形态与 `src/api/foamgirl.ts` 的 `POST_PATH_RE` 一致。
+ */
+const isFoamgirlNonListPath = /(^|\.)foamgirl\.net$/.test(location.hostname)
+  && /^\/\d+(?:_\d+)?\.html\/?$/.test(location.pathname)
+
+/**
+ * cydmyz 的帖子是 `/{id}.html`；栏目页与 `/page/N`（无尾斜杠）都是列表。
+ * 形态与 `src/api/cydmyz.ts` 的 `POST_PATH_RE` 一致。
+ */
+const isCydmyzNonListPath = /^cydmyz\.com$/.test(location.hostname)
+  && /^\/\d+\.html\/?$/.test(location.pathname)
+
+/**
+ * hotgirlchina 只接管列表白名单（`/`、`/page/N/`、`/category|tag/…`）；
+ * 帖子是任意 slug 根路径，黑名单列不全，反过来列白名单。
+ * 形态与 `src/api/hotgirlchina.ts` 的 `LIST_PATH_RE` 一致。
+ */
+const isHotgirlchinaNonListPath = /^hotgirlchina\.com$/.test(location.hostname)
+  && !/^\/(?:|page\/\d+\/?|(?:category|tag)\/[^/]+(?:\/page\/\d+\/?)?)\/?$/.test(location.pathname)
+
+/**
+ * 8se 只接管 `/photos/N.html` 列表；首页（站群导航）、分类页与详情页留给站点。
+ * 形态与 `src/api/8se.ts` 的 `LIST_PATH_RE` 一致。
+ */
+const is8seNonListPath = /(^|\.)8se\.me$/.test(location.hostname)
+  && !/^\/photos\/\d+\.html$/.test(location.pathname)
+
+/**
+ * nlegs 接管 `/`、`/model/N.html`（首页翻页）与 `/photo/N.html`；girl 详情、image.aspx 等留给站点。
+ * 形态与 `src/api/nlegs.ts` 的 `LIST_PATH_RE` 一致。
+ */
+const isNlegsNonListPath = /(^|\.)nlegs\.com$/.test(location.hostname)
+  && !/^\/(?:|(?:model|photo)\/\d+\.html)$/.test(location.pathname)
+
+/**
+ * cosblay 的帖子是 `/{id}.html`；首页、栏目、`/page/N`、搜索页都是列表。
+ * 形态与 `src/api/cosblay.ts` 的 `POST_PATH_RE` 一致。
+ */
+const isCosblayNonListPath = /(^|\.)cosblay\.com$/.test(location.hostname)
+  && /^\/\d+\.html\/?$/.test(location.pathname)
+
+/**
  * 把 cin.wtf 自己的搜索链接翻成我们的形态。
  *
  * 站点链接长这样：`/search?query=imouto&tags=tags%3Asister&popular=popular-weekly&page=1`，
@@ -241,6 +379,25 @@ const isDetailPath = isPostDetailPath
   || isWnacgNonListPath()
   || isHentaiGameCgNonListPath
   || isGsbooruNonListPath
+  || is4kupNonListPath
+  || isJrantsNonListPath
+  || isXxiavNonListPath
+  || isIkaninsNonListPath
+  || isNvshenjiNonListPath
+  || isHotgirlNonListPath
+  || isAagfansNonListPath
+  || isBuonduaNonListPath
+  || isLovecutesNonListPath
+  || isTaotuNonListPath
+  || isPhotos18NonListPath
+  || isEmonlNonListPath
+  || isGravureprincessNonListPath
+  || isFoamgirlNonListPath
+  || isCydmyzNonListPath
+  || isHotgirlchinaNonListPath
+  || is8seNonListPath
+  || isNlegsNonListPath
+  || isCosblayNonListPath
 
 const isAutoWf = (() => {
   const params = new URLSearchParams(location.search)
