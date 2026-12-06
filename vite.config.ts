@@ -2,7 +2,6 @@ import { URL, fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue2'
 import userscript from '@himeka/vite-userscript'
-import { version } from './package.json'
 import { getMatchPatterns } from './src/api/sites'
 
 // https://vitejs.dev/config/
@@ -39,8 +38,8 @@ export default defineConfig({
           'vuetifyjs https://cdnjs.cloudflare.com/ajax/libs/vuetify/2.7.2/vuetify.min.js',
           'vuei18njs https://cdnjs.cloudflare.com/ajax/libs/vue-i18n/8.28.2/vue-i18n.min.js',
           'fxparserjs https://cdnjs.cloudflare.com/ajax/libs/fast-xml-parser/4.4.0/fxparser.min.js',
-          `tagscn https://cdn.jsdelivr.net/gh/asadahimeka/yandere-masonry@v${version}/src/data/all_tags_cn.min.json`,
-          `tagscnspace https://cdn.jsdelivr.net/gh/asadahimeka/yandere-masonry@v${version}/src/data/all_tags_cn_space.min.json`,
+          'tagscn https://cdn.jsdelivr.net/gh/asadahimeka/yandere-masonry@main/src/data/all_tags_cn.min.json',
+          'tagscnspace https://cdn.jsdelivr.net/gh/asadahimeka/yandere-masonry@main/src/data/all_tags_cn_space.min.json',
         ],
         // @match 由站点注册表统一派生，避免与 src/api/sites.ts 脱节
         'match': getMatchPatterns(),
