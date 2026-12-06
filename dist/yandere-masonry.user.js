@@ -65,6 +65,32 @@
 // @match                https://wnacg.com/*
 // @match                https://hentaigamecg.com/*
 // @match                https://gsbooru.org/*
+// @match                https://4kup.net/*
+// @match                https://jrants.com/*
+// @match                https://www.jrants.com/*
+// @match                https://www.xxiav.com/*
+// @match                https://www.ikanins.com/*
+// @match                https://ikanins.com/*
+// @match                https://nvshenji.xyz/*
+// @match                https://hotgirl.asia/*
+// @match                https://aagfans.net/*
+// @match                https://buondua.com/*
+// @match                https://www.lovecutes.com/*
+// @match                https://lovecutes.com/*
+// @match                https://taotu.org/*
+// @match                https://www.photos18.com/*
+// @match                https://photos18.com/*
+// @match                https://www.emonl.com/*
+// @match                https://emonl.com/*
+// @match                https://idol.gravureprincess.date/*
+// @match                https://foamgirl.net/*
+// @match                https://cydmyz.com/*
+// @match                https://hotgirlchina.com/*
+// @match                https://8se.me/*
+// @match                https://tw.8se.me/*
+// @match                https://www.nlegs.com/*
+// @match                https://cosblay.com/*
+// @match                https://www.cosblay.com/*
 // @homepage             https://www.nanoka.top
 // @source               https://github.com/asadahimeka/yandere-masonry
 // @icon                 https://upload-bbs.mihoyo.com/upload/2022/05/23/260511332/f1f6267537a5aff959ee63ec2c9e4e52_4821140735490026106.jpg
@@ -76,8 +102,8 @@
 // @resource             vuetifyjs https://cdnjs.cloudflare.com/ajax/libs/vuetify/2.7.2/vuetify.min.js
 // @resource             vuei18njs https://cdnjs.cloudflare.com/ajax/libs/vue-i18n/8.28.2/vue-i18n.min.js
 // @resource             fxparserjs https://cdnjs.cloudflare.com/ajax/libs/fast-xml-parser/4.4.0/fxparser.min.js
-// @resource             tagscn https://cdn.jsdelivr.net/gh/asadahimeka/yandere-masonry@v0.39.1/src/data/all_tags_cn.min.json
-// @resource             tagscnspace https://cdn.jsdelivr.net/gh/asadahimeka/yandere-masonry@v0.39.1/src/data/all_tags_cn_space.min.json
+// @resource             tagscn https://cdn.jsdelivr.net/gh/asadahimeka/yandere-masonry@main/src/data/all_tags_cn.min.json
+// @resource             tagscnspace https://cdn.jsdelivr.net/gh/asadahimeka/yandere-masonry@main/src/data/all_tags_cn_space.min.json
 // @run-at               document-end
 // @grant                GM_addStyle
 // @grant                unsafeWindow
@@ -292,6 +318,25 @@ var __publicField = (obj, key, value) => {
   const HENTAIGAMECG_ALBUM_PATH = /^\/[^/.]+\/(?:page\/\d+\/?)?$/;
   const isHentaiGameCgNonListPath = /^hentaigamecg\.com$/.test(location.hostname) && !HENTAIGAMECG_LIST_PATH.test(location.pathname) && !HENTAIGAMECG_ALBUM_PATH.test(location.pathname);
   const isGsbooruNonListPath = /^gsbooru\.org$/.test(location.hostname) && !/^\/posts\/?$/.test(location.pathname);
+  const is4kupNonListPath = /^4kup\.net$/.test(location.hostname) && /^\/(?!page(?:\/\d+)?\/?$)[^/]+\/?$/.test(location.pathname);
+  const isJrantsNonListPath = /(^|\.)jrants\.com$/.test(location.hostname) && /^\/\d+\.html(?:\/\d+)?\/?$/.test(location.pathname);
+  const isXxiavNonListPath = /^www\.xxiav\.com$/.test(location.hostname) && /^\/html\/\d{4}\/[^/]+\/\d+\.html(?:\/\d+)?\/?$/.test(location.pathname);
+  const isIkaninsNonListPath = /(^|\.)ikanins\.com$/.test(location.hostname) && /^\/(?!meinv\/?$|week\/?$|page\/)[^/]+\/?$/.test(location.pathname);
+  const isNvshenjiNonListPath = /^nvshenji\.xyz$/.test(location.hostname) && /^\/\d+\.html$/.test(location.pathname);
+  const isHotgirlNonListPath = /^hotgirl\.asia$/.test(location.hostname) && /^\/(?!page\/|genre\/|tag\/|category\/|author\/|wp-json|wp-admin|20\d\d\/)[^/?]+\/?$/.test(location.pathname);
+  const isAagfansNonListPath = /^aagfans\.net$/.test(location.hostname) && /^\/(?!gallery-m\/?$|gallery\/|video\/|leaks\/?$|adults-only-18\/?$|studio-lists\/?$|pay-per-post\/?$|secret-photosets\/?$|korean-model-lists\/?$|profile-m\/?$|login\/?$|logout-m\/?$|vote\/?$|contact\/?$|register\/?$|page\/|tag\/|category\/|author\/|wp-json|wp-admin|cart|my-account|checkout|\?)[^/?]+\/?$/.test(location.pathname);
+  const isBuonduaNonListPath = /^buondua\.com$/.test(location.hostname) && /^\/[a-z0-9-]+-\d{3,}\/?$/.test(location.pathname);
+  const isLovecutesNonListPath = /(^|\.)lovecutes\.com$/.test(location.hostname) && /^\/article\/\d+\/(?:page\/\d+\/?)?$/.test(location.pathname);
+  const isTaotuNonListPath = /^taotu\.org$/.test(location.hostname) && /^\/[^/]+\/[^/]+\/(?:[^/]+\/)?$/.test(location.pathname);
+  const isPhotos18NonListPath = /(^|\.)photos18\.com$/.test(location.hostname) && /^\/v\/[a-z0-9]+\/?$/i.test(location.pathname);
+  const isEmonlNonListPath = /(^|\.)emonl\.com$/.test(location.hostname) && /^\/\d+\.html\/?$/.test(location.pathname);
+  const isGravureprincessNonListPath = /^idol\.gravureprincess\.date$/.test(location.hostname) && (/^\/20\d\d\/\d{2}\/[^/]+\.html$/.test(location.pathname) || /^\/(?:feeds|p)\//.test(location.pathname));
+  const isFoamgirlNonListPath = /(^|\.)foamgirl\.net$/.test(location.hostname) && /^\/\d+(?:_\d+)?\.html\/?$/.test(location.pathname);
+  const isCydmyzNonListPath = /^cydmyz\.com$/.test(location.hostname) && /^\/\d+\.html\/?$/.test(location.pathname);
+  const isHotgirlchinaNonListPath = /^hotgirlchina\.com$/.test(location.hostname) && !/^\/(?:|page\/\d+\/?|(?:category|tag)\/[^/]+(?:\/page\/\d+\/?)?)\/?$/.test(location.pathname);
+  const is8seNonListPath = /(^|\.)8se\.me$/.test(location.hostname) && !/^\/photos\/\d+\.html$/.test(location.pathname);
+  const isNlegsNonListPath = /(^|\.)nlegs\.com$/.test(location.hostname) && !/^\/(?:|(?:model|photo)\/\d+\.html)$/.test(location.pathname);
+  const isCosblayNonListPath = /(^|\.)cosblay\.com$/.test(location.hostname) && /^\/\d+\.html\/?$/.test(location.pathname);
   function normalizeCinSearchUrl() {
     if (!/(^|\.)cin\.wtf$/.test(location.hostname) || !/^\/search\/?$/.test(location.pathname))
       return;
@@ -316,7 +361,7 @@ var __publicField = (obj, key, value) => {
       url.searchParams.set("tags", parts.join(" "));
     history.replaceState(history.state, "", url);
   }
-  const isDetailPath = isPostDetailPath || isSiteNonListPath || isCinNonListPath || isNanairoNonListPath || isGalleryEpicNonListPath || isShaonvzhiNonListPath || isDimtownNonListPath || isMisskonNonListPath || isWnacgNonListPath() || isHentaiGameCgNonListPath || isGsbooruNonListPath;
+  const isDetailPath = isPostDetailPath || isSiteNonListPath || isCinNonListPath || isNanairoNonListPath || isGalleryEpicNonListPath || isShaonvzhiNonListPath || isDimtownNonListPath || isMisskonNonListPath || isWnacgNonListPath() || isHentaiGameCgNonListPath || isGsbooruNonListPath || is4kupNonListPath || isJrantsNonListPath || isXxiavNonListPath || isIkaninsNonListPath || isNvshenjiNonListPath || isHotgirlNonListPath || isAagfansNonListPath || isBuonduaNonListPath || isLovecutesNonListPath || isTaotuNonListPath || isPhotos18NonListPath || isEmonlNonListPath || isGravureprincessNonListPath || isFoamgirlNonListPath || isCydmyzNonListPath || isHotgirlchinaNonListPath || is8seNonListPath || isNlegsNonListPath || isCosblayNonListPath;
   const isAutoWf = (() => {
     const params2 = new URLSearchParams(location.search);
     if (params2.get("_wf"))
@@ -5954,6 +5999,110 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
   function getPostTitle(post) {
     return post?.title ?? "";
   }
+  const getOrigin$4 = () => location.origin;
+  const THUMB_WIDTH$4 = 605;
+  const THUMB_HEIGHT$4 = 462;
+  function is4kup() {
+    return location.hostname === "4kup.net";
+  }
+  const POST_PATH_RE$g = /^\/(?!page(?:\/\d+)?\/?$)[^/]+\/?$/;
+  function is4kupList() {
+    return is4kup() && !POST_PATH_RE$g.test(location.pathname);
+  }
+  function listUrl$s(page, tags) {
+    const url = new URL(location.href);
+    url.searchParams.delete("page");
+    url.searchParams.delete("tags");
+    let pathname = url.pathname.replace(/\/page\/\d+\/?$/, "/");
+    const word = (tags ?? "").trim();
+    if (word) {
+      url.searchParams.set("s", word);
+      pathname = "/";
+    }
+    if (page > 1) {
+      pathname = `${pathname.endsWith("/") ? pathname : `${pathname}/`}page/${page}/`;
+    }
+    url.pathname = pathname;
+    return url.href;
+  }
+  function parseCards$p(doc) {
+    return [...doc.querySelectorAll("article")].flatMap((article) => {
+      const link = article.querySelector("a[href]");
+      const href = link?.getAttribute("href") ?? "";
+      const slug = href.replace(/^https?:\/\/[^/]+/, "").replace(/^\/|\/$/g, "");
+      if (!slug || /^page(\/\d+)?$/.test(slug))
+        return [];
+      const img = article.querySelector("img");
+      const previewUrl = img?.getAttribute("src") || img?.getAttribute("data-src") || "";
+      if (!/^https?:/.test(previewUrl))
+        return [];
+      const title = article.querySelector("h1 a, h2 a, .entry-title a")?.textContent?.trim() ?? "";
+      return [{
+        id: slug,
+        postView: href,
+        previewUrl,
+        fileUrl: "",
+        tags: [],
+        rating: "e",
+        mediaCount: 0,
+        images: [],
+        width: THUMB_WIDTH$4,
+        height: THUMB_HEIGHT$4,
+        aspectRatio: THUMB_WIDTH$4 / THUMB_HEIGHT$4,
+        createdAt: null,
+        title,
+        fileExt: "webp",
+        fileDownloadName: `4kup ${slug} ${title}`.slice(0, 90),
+        fileDownloadText: "[webp]"
+      }];
+    });
+  }
+  async function fetchPosts$t(page, tags) {
+    const resp = await fetch(listUrl$s(page, tags));
+    if (!resp.ok)
+      return [];
+    return parseCards$p(new DOMParser().parseFromString(await resp.text(), "text/html"));
+  }
+  function toBloggerOriginal(url) {
+    return url.replace(/\/(?:[hw]\d+[^/]*|s\d+[^/]*)\//, (match2) => /^\/s\d+/.test(match2) ? match2 : "/s0/");
+  }
+  let detailCache$p = null;
+  async function fetchDetail$s(id) {
+    if (detailCache$p?.id === id)
+      return detailCache$p.data;
+    const source = `${getOrigin$4()}/${id}/`;
+    const resp = await fetch(source);
+    if (!resp.ok)
+      return {};
+    const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
+    const entry = doc.querySelector(".entry-content");
+    if (!entry)
+      return {};
+    const seen = /* @__PURE__ */ new Set();
+    const images = [];
+    for (const img of [...entry.querySelectorAll("img")]) {
+      const raw = img.getAttribute("data-src") || img.getAttribute("src") || "";
+      const fileUrl = toBloggerOriginal(raw);
+      if (!/^https?:\/\//.test(fileUrl) || seen.has(fileUrl))
+        continue;
+      seen.add(fileUrl);
+      images.push({ fileUrl, previewUrl: raw, width: 0, height: 0 });
+    }
+    const data = images.length ? {
+      fileUrl: images[0].fileUrl,
+      tags: [...entry.querySelectorAll('a[rel="tag"]')].map((a) => a.textContent?.trim() ?? "").filter(Boolean),
+      source,
+      images,
+      title: doc.querySelector(".entry-title")?.textContent?.trim() || (doc.querySelector("title")?.textContent?.trim() ?? "")
+    } : {};
+    detailCache$p = { id, data };
+    return data;
+  }
+  const fourKup = {
+    is: is4kupList,
+    posts: fetchPosts$t,
+    detail: fetchDetail$s
+  };
   function isAllGirlPage() {
     return location.hostname == "allgirl.booru.org";
   }
@@ -5999,6 +6148,1714 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
     is: isAllGirlPage,
     posts: fetchAllGirlPosts,
     detail: getAllGirlDetail
+  };
+  function isAagfans() {
+    return location.hostname === "aagfans.net";
+  }
+  const POST_PATH_RE$f = /^\/(?!gallery-m\/?$|gallery\/|video\/|leaks\/?$|adults-only-18\/?$|studio-lists\/?$|pay-per-post\/?$|secret-photosets\/?$|korean-model-lists\/?$|profile-m\/?$|login\/?$|logout-m\/?$|vote\/?$|contact\/?$|register\/?$|page\/|tag\/|category\/|author\/|wp-json|wp-admin|cart|my-account|checkout|\?)[^/?]+\/?$/;
+  function isAagfansList() {
+    return isAagfans() && !POST_PATH_RE$f.test(location.pathname);
+  }
+  function listUrl$r(page, tags) {
+    const url = new URL("https://aagfans.net/gallery-m/");
+    const word = (tags ?? "").trim();
+    if (word)
+      url.searchParams.set("s", word);
+    if (page > 1)
+      url.pathname += `page/${page}/`;
+    return url.href;
+  }
+  function parseCards$o(doc) {
+    return [...doc.querySelectorAll(".post-item")].flatMap((item) => {
+      const link = item.querySelector("a[href]");
+      const href = link?.getAttribute("href") ?? "";
+      const id = href.replace(/^https?:\/\/[^/]+/, "").replace(/^\/|\/$/g, "");
+      if (!id)
+        return [];
+      const img = item.querySelector("img.wp-post-image");
+      const previewUrl = img?.getAttribute("src") || img?.getAttribute("data-src") || "";
+      if (!/^https?:\/\//.test(previewUrl))
+        return [];
+      const title = item.querySelector("h5.post-title a")?.textContent?.trim() || img?.getAttribute("alt") || "";
+      const width = Number(img?.getAttribute("width")) || 1020;
+      const height = Number(img?.getAttribute("height")) || 765;
+      return [{
+        id,
+        postView: href,
+        previewUrl,
+        fileUrl: "",
+        tags: [],
+        rating: "e",
+        mediaCount: 0,
+        images: [],
+        width,
+        height,
+        aspectRatio: width / height,
+        createdAt: null,
+        title,
+        fileExt: "webp",
+        fileDownloadName: `aagfans ${id} ${title}`.slice(0, 90),
+        fileDownloadText: "[webp]"
+      }];
+    });
+  }
+  async function fetchPosts$s(page, tags) {
+    const resp = await fetch(listUrl$r(page, tags));
+    if (!resp.ok)
+      return [];
+    return parseCards$o(new DOMParser().parseFromString(await resp.text(), "text/html"));
+  }
+  let detailCache$o = null;
+  function toPhotonOriginal(url) {
+    if (!/i\d\.wp\.com\//.test(url))
+      return url;
+    return `${url.split("?")[0]}?ssl=1`;
+  }
+  async function fetchDetail$r(id) {
+    if (detailCache$o?.id === id)
+      return detailCache$o.data;
+    const source = `${location.origin}/${id}/`;
+    const resp = await fetch(source);
+    if (!resp.ok)
+      return {};
+    const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
+    const entry = doc.querySelector(".entry-content, .post-content, article");
+    if (!entry)
+      return {};
+    const seen = /* @__PURE__ */ new Set();
+    const images = [];
+    for (const img of [...entry.querySelectorAll("img")]) {
+      const raw = img.getAttribute("src") || img.getAttribute("data-src") || "";
+      if (!/i\d\.wp\.com\/aagfans\.net\/wp-content\/uploads\//.test(raw))
+        continue;
+      const fileUrl = toPhotonOriginal(raw);
+      if (seen.has(fileUrl))
+        continue;
+      seen.add(fileUrl);
+      images.push({ fileUrl, previewUrl: raw, width: 0, height: 0 });
+    }
+    const data = images.length ? {
+      fileUrl: images[0].fileUrl,
+      tags: [...doc.querySelectorAll('a[rel="tag"], .blog-categories a')].map((a) => a.textContent?.trim() ?? "").filter(Boolean),
+      source,
+      images,
+      title: doc.querySelector("h1")?.textContent?.trim() || (doc.querySelector("title")?.textContent?.trim() ?? "")
+    } : {};
+    detailCache$o = { id, data };
+    return data;
+  }
+  const aagfans = {
+    is: isAagfansList,
+    posts: fetchPosts$s,
+    detail: fetchDetail$r
+  };
+  function isBuondua() {
+    return location.hostname === "buondua.com";
+  }
+  const POST_PATH_RE$e = /^\/[a-z0-9-]+-\d{3,}\/?$/;
+  function isBuonduaList() {
+    return isBuondua() && !POST_PATH_RE$e.test(location.pathname);
+  }
+  function listUrl$q(page) {
+    return `${location.origin}/?start=${(page - 1) * 20}`;
+  }
+  function parseCards$n(doc) {
+    return [...doc.querySelectorAll(".items-row[data-id]")].flatMap((item) => {
+      const id = item.getAttribute("data-id") ?? "";
+      const link = item.querySelector("a.item-link");
+      const href = link?.getAttribute("href") ?? "";
+      if (!id || !href)
+        return [];
+      const img = item.querySelector("img");
+      const previewUrl = img?.getAttribute("src") || img?.getAttribute("data-src") || "";
+      if (!/^https?:\/\//.test(previewUrl))
+        return [];
+      const title = (img?.getAttribute("alt") ?? "").replace(/\s*\((\d+)\s*photos[^)]*\)\s*$/, "").trim();
+      return [{
+        id,
+        postView: href,
+        previewUrl,
+        fileUrl: "",
+        tags: [],
+        rating: "e",
+        mediaCount: Number(/(\d+)\s*photos/.exec(img?.getAttribute("alt") ?? "")?.[1] ?? 0),
+        images: [],
+        width: Number(img?.getAttribute("width")) || 1024,
+        height: Number(img?.getAttribute("height")) || 1535,
+        aspectRatio: (Number(img?.getAttribute("width")) || 1024) / (Number(img?.getAttribute("height")) || 1535),
+        createdAt: null,
+        title,
+        fileExt: "jpg",
+        fileDownloadName: `buondua ${id} ${title}`.slice(0, 90),
+        fileDownloadText: "[jpg]"
+      }];
+    });
+  }
+  async function fetchPosts$r(page, _tags) {
+    const resp = await fetch(listUrl$q(page));
+    if (!resp.ok)
+      return [];
+    return parseCards$n(new DOMParser().parseFromString(await resp.text(), "text/html"));
+  }
+  let detailCache$n = null;
+  function parseDetailImages$2(doc) {
+    const entry = doc.querySelector(".article-fulltext");
+    if (!entry)
+      return [];
+    const seen = /* @__PURE__ */ new Set();
+    const images = [];
+    for (const img of [...entry.querySelectorAll("img")]) {
+      const fileUrl = img.getAttribute("src") || img.getAttribute("data-src") || "";
+      if (!/^https?:\/\/(cdn|i\d+)\.buondua\.com\//.test(fileUrl))
+        continue;
+      const key = fileUrl.split("?")[0];
+      if (seen.has(key))
+        continue;
+      seen.add(key);
+      images.push({ fileUrl: key, previewUrl: fileUrl, width: Number(img.getAttribute("width")) || 0, height: Number(img.getAttribute("height")) || 0 });
+    }
+    return images;
+  }
+  async function fetchDetail$q(id) {
+    if (detailCache$n?.id === id)
+      return detailCache$n.data;
+    const source = `${location.origin}/${id}`;
+    const resp = await fetch(source);
+    if (!resp.ok)
+      return {};
+    const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
+    const rawTitle = doc.querySelector(".article-header h1")?.textContent?.trim() ?? "";
+    const images = parseDetailImages$2(doc);
+    const totalPages2 = Number(/Page\s*\d+\s*\/\s*(\d+)/.exec(rawTitle)?.[1] ?? 1);
+    for (let n = 2; n <= totalPages2; n++) {
+      const r = await fetch(`${source}?page=${n}`);
+      if (!r.ok)
+        break;
+      images.push(...parseDetailImages$2(new DOMParser().parseFromString(await r.text(), "text/html")));
+    }
+    const data = images.length ? {
+      fileUrl: images[0].fileUrl,
+      tags: [...doc.querySelectorAll(".article-tags a")].map((a) => a.textContent?.trim() ?? "").filter(Boolean),
+      source,
+      images,
+      title: rawTitle.replace(/\s*-\s*\(\s*Page\s*\d+\s*\/\s*\d+\s*\)\s*$/, "")
+    } : {};
+    detailCache$n = { id, data };
+    return data;
+  }
+  const buondua = {
+    is: isBuonduaList,
+    posts: fetchPosts$r,
+    detail: fetchDetail$q
+  };
+  function isHotgirl() {
+    return location.hostname === "hotgirl.asia";
+  }
+  const POST_PATH_RE$d = /^\/(?!page\/|genre\/|tag\/|category\/|author\/|wp-json|wp-admin|20\d\d\/)[^/?]+\/?$/;
+  function isHotgirlList() {
+    return isHotgirl() && !POST_PATH_RE$d.test(location.pathname);
+  }
+  function listUrl$p(page) {
+    const url = new URL(location.href);
+    url.searchParams.delete("page");
+    url.searchParams.delete("tags");
+    let pathname = url.pathname.replace(/\/page\/\d+\/?$/, "/");
+    if (page > 1) {
+      pathname = `${pathname.endsWith("/") ? pathname : `${pathname}/`}page/${page}/`;
+    }
+    url.pathname = pathname;
+    return url.href;
+  }
+  function parseCards$m(doc) {
+    return [...doc.querySelectorAll("a.ml-mask")].flatMap((link) => {
+      const href = link.getAttribute("href") ?? "";
+      if (!/^https?:\/\/hotgirl\.asia\/[^/]+/.test(href))
+        return [];
+      const img = link.querySelector("img.mli-thumb");
+      const previewUrl = img?.getAttribute("src") || img?.getAttribute("data-src") || "";
+      if (!/^https?:/.test(previewUrl))
+        return [];
+      const id = href.replace(/^https?:\/\/[^/]+\//, "").replace(/\/$/, "");
+      const title = link.querySelector("h2")?.textContent?.trim() || link.getAttribute("oldtitle") || "";
+      const mediaCount = Number(link.querySelector(".mli-eps i")?.textContent ?? 0);
+      return [{
+        id,
+        postView: href,
+        previewUrl,
+        fileUrl: "",
+        tags: [],
+        rating: "e",
+        mediaCount,
+        images: [],
+        width: 251,
+        height: 376,
+        aspectRatio: 251 / 376,
+        createdAt: null,
+        title,
+        fileExt: "jpg",
+        fileDownloadName: `hotgirl ${id} ${title}`.slice(0, 90),
+        fileDownloadText: "[jpg]"
+      }];
+    });
+  }
+  async function getHtml(url) {
+    for (let i = 0; i < 2; i++) {
+      const resp = await fetch(url);
+      if (resp.ok)
+        return new DOMParser().parseFromString(await resp.text(), "text/html");
+      if (i === 0)
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+    }
+    return null;
+  }
+  async function fetchPosts$q(page, _tags) {
+    const doc = await getHtml(listUrl$p(page));
+    return doc ? parseCards$m(doc) : [];
+  }
+  let detailCache$m = null;
+  const IMG_RE = /cdn\.hotgirl\.asia\/img\/b\//;
+  function parseDetailImages$1(doc) {
+    const seen = /* @__PURE__ */ new Set();
+    const images = [];
+    for (const img of [...doc.querySelectorAll("img")]) {
+      const fileUrl = img.getAttribute("src") || img.getAttribute("data-src") || "";
+      if (!IMG_RE.test(fileUrl) || seen.has(fileUrl))
+        continue;
+      seen.add(fileUrl);
+      images.push({ fileUrl, previewUrl: fileUrl, width: 0, height: 0 });
+    }
+    return images;
+  }
+  async function fetchDetail$p(id) {
+    if (detailCache$m?.id === id)
+      return detailCache$m.data;
+    const source = `${location.origin}/${id}/`;
+    const doc = await getHtml(source);
+    if (!doc)
+      return {};
+    const images = parseDetailImages$1(doc);
+    const maxNum = Math.max(1, ...[...doc.querySelectorAll('a[href*="?num="]')].map((a) => Number(/num=(\d+)/.exec(a.getAttribute("href") ?? "")?.[1] ?? 0)));
+    for (let n = 2; n <= maxNum; n++) {
+      const r = await getHtml(`${source}?num=${n}`);
+      if (!r)
+        break;
+      images.push(...parseDetailImages$1(r));
+    }
+    const data = images.length ? {
+      fileUrl: images[0].fileUrl,
+      tags: [...doc.querySelectorAll('a[rel="tag"]')].map((a) => a.textContent?.trim() ?? "").filter(Boolean),
+      source,
+      images,
+      title: (doc.querySelector('meta[property="og:title"]')?.getAttribute("content") ?? "").replace(/\s*-\s*Share\s*erotic.*$/i, "").trim() || (doc.querySelector("title")?.textContent?.trim() ?? "")
+    } : {};
+    detailCache$m = { id, data };
+    return data;
+  }
+  const hotgirl = {
+    is: isHotgirlList,
+    posts: fetchPosts$q,
+    detail: fetchDetail$p
+  };
+  const REST = () => `${location.origin}/wp-json/wp/v2/posts`;
+  const POST_PATH_RE$c = /^\/(?!meinv\/?$|week\/?$|page\/)[^/]+\/?$/;
+  function isIkanins() {
+    return /(^|\.)ikanins\.com$/.test(location.hostname);
+  }
+  function isIkaninsList() {
+    return isIkanins() && !POST_PATH_RE$c.test(location.pathname);
+  }
+  function listUrl$o(page, tags) {
+    const params2 = new URLSearchParams({
+      page: String(page),
+      per_page: "20",
+      _fields: "id,link,title,content"
+    });
+    const word = (tags ?? "").trim();
+    if (word)
+      params2.set("search", word);
+    return `${REST()}?${params2}`;
+  }
+  function decodeEntities(html) {
+    return new DOMParser().parseFromString(html, "text/html").body.textContent?.trim() ?? "";
+  }
+  function imagesFromContent(html) {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const seen = /* @__PURE__ */ new Set();
+    const images = [];
+    for (const img of [...doc.querySelectorAll("img")]) {
+      const raw = img.getAttribute("data-src") || img.getAttribute("src") || "";
+      if (!/\/wp-content\/uploads\//.test(raw))
+        continue;
+      const fileUrl = raw.replace(/-\d+x\d+(?=\.\w+$)/, "");
+      if (seen.has(fileUrl))
+        continue;
+      seen.add(fileUrl);
+      images.push({
+        fileUrl,
+        previewUrl: raw,
+        width: Number(img.getAttribute("width")) || 0,
+        height: Number(img.getAttribute("height")) || 0
+      });
+    }
+    return images;
+  }
+  function parseCards$l(list) {
+    return list.flatMap((p) => {
+      const images = imagesFromContent(p.content?.rendered ?? "");
+      const cover = images[0];
+      if (!cover)
+        return [];
+      const title = decodeEntities(p.title?.rendered ?? "");
+      return [{
+        id: String(p.id),
+        postView: p.link,
+        previewUrl: cover.previewUrl,
+        fileUrl: cover.fileUrl,
+        tags: [],
+        rating: "e",
+        mediaCount: images.length,
+        images,
+        width: cover.width || 940,
+        height: cover.height || 1175,
+        aspectRatio: (cover.width || 940) / (cover.height || 1175),
+        createdAt: null,
+        title,
+        fileExt: "jpg",
+        fileDownloadName: `ikanins ${p.id} ${title}`.slice(0, 90),
+        fileDownloadText: "[jpg]"
+      }];
+    });
+  }
+  async function fetchPosts$p(page, tags) {
+    const resp = await fetch(listUrl$o(page, tags));
+    if (!resp.ok)
+      return [];
+    return parseCards$l(await resp.json());
+  }
+  let detailCache$l = null;
+  async function fetchDetail$o(id) {
+    if (detailCache$l?.id === id)
+      return detailCache$l.data;
+    const url = /^\d+$/.test(id) ? `${REST()}/${id}?_fields=id,link,title,content` : `${REST()}?slug=${encodeURIComponent(id)}&_fields=id,link,title,content`;
+    const resp = await fetch(url);
+    if (!resp.ok)
+      return {};
+    const post = /^\d+$/.test(id) ? await resp.json() : (await resp.json())[0];
+    if (!post?.content)
+      return {};
+    const images = imagesFromContent(post.content.rendered);
+    const data = images.length ? {
+      fileUrl: images[0].fileUrl,
+      source: post.link,
+      images,
+      title: decodeEntities(post.title?.rendered ?? "")
+    } : {};
+    detailCache$l = { id, data };
+    return data;
+  }
+  const ikanins = {
+    is: isIkaninsList,
+    posts: fetchPosts$p,
+    detail: fetchDetail$o
+  };
+  function isLovecutes() {
+    return /(^|\.)lovecutes\.com$/.test(location.hostname);
+  }
+  const POST_PATH_RE$b = /^\/article\/\d+\/(?:page\/\d+\/?)?$/;
+  function isLovecutesList() {
+    return isLovecutes() && !POST_PATH_RE$b.test(location.pathname);
+  }
+  function listUrl$n(page, tags) {
+    const word = (tags ?? "").trim();
+    if (word)
+      return `${location.origin}/search?q=${encodeURIComponent(word)}`;
+    let path = location.pathname;
+    if (path === "/")
+      path = "/sort/new/";
+    path = path.replace(/\/page\/\d+\/?$/, "/");
+    if (page > 1) {
+      path = `${path.endsWith("/") ? path : `${path}/`}page/${page}/`;
+    }
+    return `${location.origin}${path}`;
+  }
+  function parseCards$k(doc) {
+    const seen = /* @__PURE__ */ new Set();
+    const cards = [];
+    for (const link of [...doc.querySelectorAll("a[data-content-link]")]) {
+      const href = link.getAttribute("href") ?? "";
+      const id = href.match(/\/article\/(\d+)\//)?.[1];
+      if (!id || seen.has(id))
+        continue;
+      seen.add(id);
+      const img = link.querySelector("img");
+      const previewUrl = img?.getAttribute("data-original-src") || img?.getAttribute("data-src") || img?.getAttribute("src") || "";
+      if (!/\/static\/images\//.test(previewUrl) || /timg\.gif/.test(previewUrl))
+        continue;
+      const title = link.getAttribute("title")?.trim() || link.textContent?.trim() || "";
+      if (!title)
+        continue;
+      const width = Number(img?.getAttribute("width")) || 300;
+      const height = Number(img?.getAttribute("height")) || 200;
+      cards.push({
+        id,
+        postView: href,
+        previewUrl: new URL(previewUrl, location.origin).href.split("?")[0],
+        fileUrl: "",
+        tags: [],
+        rating: "e",
+        mediaCount: Number(/(\d+)\s*P\b/.exec(title)?.[1] ?? 0),
+        images: [],
+        width,
+        height,
+        aspectRatio: width / height,
+        createdAt: null,
+        title,
+        fileExt: "jpg",
+        fileDownloadName: `lovecutes ${id} ${title}`.slice(0, 90),
+        fileDownloadText: "[jpg]"
+      });
+    }
+    return cards;
+  }
+  async function fetchPosts$o(page, tags) {
+    const resp = await fetch(listUrl$n(page, tags));
+    if (!resp.ok)
+      return [];
+    return parseCards$k(new DOMParser().parseFromString(await resp.text(), "text/html"));
+  }
+  let detailCache$k = null;
+  function parseDetailImages(doc) {
+    const seen = /* @__PURE__ */ new Set();
+    const images = [];
+    for (const img of [...doc.querySelectorAll("img.item-image__img")]) {
+      const raw = img.getAttribute("data-original-src") || img.getAttribute("data-src") || img.getAttribute("src") || "";
+      if (!/\/static\/images\//.test(raw) || /timg\.gif/.test(raw))
+        continue;
+      const fileUrl = new URL(raw, location.origin).href.split("?")[0];
+      if (seen.has(fileUrl))
+        continue;
+      seen.add(fileUrl);
+      const width = Number(img.getAttribute("width")) || 0;
+      const height = Number(img.getAttribute("height")) || 0;
+      images.push({ fileUrl, previewUrl: fileUrl, width, height });
+    }
+    return images;
+  }
+  async function fetchDetail$n(id) {
+    if (detailCache$k?.id === id)
+      return detailCache$k.data;
+    const source = `${location.origin}/article/${id}/`;
+    const resp = await fetch(source);
+    if (!resp.ok)
+      return {};
+    const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
+    const images = parseDetailImages(doc);
+    for (let n = 2; n <= 60; n++) {
+      const r = await fetch(`${location.origin}/article/${id}/page/${n}/`);
+      if (!r.ok)
+        break;
+      const pageImages = parseDetailImages(new DOMParser().parseFromString(await r.text(), "text/html"));
+      if (!pageImages.length)
+        break;
+      const before = images.length;
+      const seen = new Set(images.map((i) => i.fileUrl));
+      images.push(...pageImages.filter((i) => !seen.has(i.fileUrl)));
+      if (images.length === before)
+        break;
+    }
+    const data = images.length ? {
+      fileUrl: images[0].fileUrl,
+      tags: [...doc.querySelectorAll('.article-tags a, a[href^="/type/"]')].map((a) => a.textContent?.trim() ?? "").filter(Boolean),
+      source,
+      images,
+      title: doc.querySelector("h1")?.textContent?.trim() || (doc.querySelector("title")?.textContent?.trim() ?? "")
+    } : {};
+    detailCache$k = { id, data };
+    return data;
+  }
+  const lovecutes = {
+    is: isLovecutesList,
+    posts: fetchPosts$o,
+    detail: fetchDetail$n
+  };
+  function isNvshenji() {
+    return location.hostname === "nvshenji.xyz";
+  }
+  const POST_PATH_RE$a = /^\/\d+\.html$/;
+  function isNvshenjiList() {
+    return isNvshenji() && !POST_PATH_RE$a.test(location.pathname);
+  }
+  function listUrl$m(page, tags) {
+    const word = (tags ?? "").trim();
+    if (word) {
+      const base = `/search/?keyword=${encodeURIComponent(word)}`;
+      return page > 1 ? `${location.origin}/search_${page}/?keyword=${encodeURIComponent(word)}` : `${location.origin}${base}`;
+    }
+    const path = location.pathname === "/" ? "" : location.pathname.replace(/_\d+\/?$/, "/");
+    if (!path)
+      return page <= 1 ? `${location.origin}/` : `${location.origin}/__page_${page}`;
+    if (page <= 1)
+      return `${location.origin}/${path}`;
+    return `${location.origin}${path.replace(/\/$/, "")}_${page}/`;
+  }
+  function parseCards$j(doc) {
+    return [...doc.querySelectorAll("li.lpost")].flatMap((card) => {
+      const link = card.querySelector('a[href$=".html"]');
+      const href = link?.getAttribute("href") ?? "";
+      const id = href.match(/\/(\d+)\.html/)?.[1];
+      if (!id)
+        return [];
+      const img = card.querySelector("img[data-src], img[src]");
+      const previewUrl = (img?.getAttribute("data-src") || img?.getAttribute("src") || "").replace(/\?t=\{pboot:time\}.*$/, "");
+      if (!/\/static\/upload\//.test(previewUrl))
+        return [];
+      const title = card.querySelector("h2 a")?.textContent?.trim() ?? "";
+      const mediaCount = Number(/(\d+)\s*P/.exec(card.querySelector(".album-photos")?.textContent ?? "")?.[1] ?? 0);
+      return [{
+        id,
+        postView: href,
+        previewUrl,
+        fileUrl: "",
+        tags: [],
+        rating: "e",
+        mediaCount,
+        images: [],
+        width: 500,
+        height: 750,
+        aspectRatio: 500 / 750,
+        createdAt: null,
+        title,
+        fileExt: "jpg",
+        fileDownloadName: `nvshenji ${id} ${title}`.slice(0, 90),
+        fileDownloadText: "[jpg]"
+      }];
+    });
+  }
+  async function fetchPosts$n(page, tags) {
+    const resp = await fetch(listUrl$m(page, tags));
+    if (!resp.ok)
+      return [];
+    return parseCards$j(new DOMParser().parseFromString(await resp.text(), "text/html"));
+  }
+  let detailCache$j = null;
+  async function fetchDetail$m(id) {
+    if (detailCache$j?.id === id)
+      return detailCache$j.data;
+    const source = `${location.origin}/${id}.html`;
+    const resp = await fetch(source);
+    if (!resp.ok)
+      return {};
+    const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
+    const seen = /* @__PURE__ */ new Set();
+    const images = [];
+    for (const img of [...doc.querySelectorAll("img")]) {
+      const alt = img.getAttribute("alt") ?? "";
+      if (!/第\d+张图片/.test(alt))
+        continue;
+      const fileUrl = img.getAttribute("src") || img.getAttribute("data-src") || "";
+      if (!fileUrl || seen.has(fileUrl))
+        continue;
+      seen.add(fileUrl);
+      const width = Number(img.getAttribute("width")) || 0;
+      const height = Number(img.getAttribute("height")) || 0;
+      images.push({ fileUrl: new URL(fileUrl, location.origin).href, previewUrl: fileUrl, width, height });
+    }
+    const data = images.length ? {
+      fileUrl: images[0].fileUrl,
+      tags: [...doc.querySelectorAll('.list-meta a, .article-tags a, a[href^="/tag/"]')].map((a) => a.textContent?.trim() ?? "").filter(Boolean),
+      source,
+      images,
+      title: doc.querySelector("h1")?.textContent?.trim() || (doc.querySelector("title")?.textContent?.trim() ?? "")
+    } : {};
+    detailCache$j = { id, data };
+    return data;
+  }
+  const nvshenji = {
+    is: isNvshenjiList,
+    posts: fetchPosts$n,
+    detail: fetchDetail$m
+  };
+  function isEmonl() {
+    return /(^|\.)emonl\.com$/.test(location.hostname);
+  }
+  const POST_PATH_RE$9 = /^\/\d+\.html\/?$/;
+  function isEmonlList() {
+    return isEmonl() && !POST_PATH_RE$9.test(location.pathname);
+  }
+  function listUrl$l(page) {
+    const url = new URL(location.href);
+    url.searchParams.delete("tags");
+    let pathname = url.pathname.replace(/\/page\/\d+\/?$/, "/");
+    if (page > 1) {
+      pathname = `${pathname.endsWith("/") ? pathname : `${pathname}/`}page/${page}/`;
+    }
+    url.pathname = pathname;
+    return url.href;
+  }
+  function parseCards$i(doc) {
+    return [...doc.querySelectorAll("article.post-item-list")].flatMap((article) => {
+      const link = article.querySelector('a[href*=".html"][rel="bookmark"]');
+      const href = link?.getAttribute("href") ?? "";
+      const id = href.match(/\/(\d+)\.html/)?.[1];
+      if (!id)
+        return [];
+      const img = article.querySelector("img");
+      const previewUrl = img?.getAttribute("src") || img?.getAttribute("data-original") || /url\(([^)]+)\)/.exec(article.querySelector("a.thumbs-back")?.style.backgroundImage ?? "")?.[1]?.trim().replace(/^['"]|['"]$/g, "") || "";
+      if (!/^https?:\/\/.+\/thumbnail\//.test(previewUrl))
+        return [];
+      const title = article.querySelector("h2.grid-title a")?.textContent?.trim() || img?.getAttribute("alt") || "";
+      return [{
+        id,
+        postView: href,
+        previewUrl,
+        fileUrl: "",
+        tags: [],
+        rating: "e",
+        mediaCount: 0,
+        images: [],
+        width: 500,
+        height: 750,
+        aspectRatio: 500 / 750,
+        createdAt: null,
+        title,
+        fileExt: "jpg",
+        fileDownloadName: `emonl ${id} ${title}`.slice(0, 90),
+        fileDownloadText: "[jpg]"
+      }];
+    });
+  }
+  async function fetchPosts$m(page, _tags) {
+    const resp = await fetch(listUrl$l(page));
+    if (!resp.ok)
+      return [];
+    return parseCards$i(new DOMParser().parseFromString(await resp.text(), "text/html"));
+  }
+  let detailCache$i = null;
+  async function fetchDetail$l(id) {
+    if (detailCache$i?.id === id)
+      return detailCache$i.data;
+    const source = `${location.origin}/${id}.html`;
+    const resp = await fetch(source);
+    if (!resp.ok)
+      return {};
+    const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
+    const entry = doc.querySelector(".entry-content");
+    if (!entry)
+      return {};
+    const seen = /* @__PURE__ */ new Set();
+    const images = [];
+    for (const img of [...entry.querySelectorAll("img")]) {
+      const fileUrl = img.getAttribute("src") || img.getAttribute("data-original") || "";
+      if (!/^https?:\/\/cdn\d*\.emonl\.com\/.+\.(?:jpg|png|webp)$/i.test(fileUrl))
+        continue;
+      if (seen.has(fileUrl))
+        continue;
+      seen.add(fileUrl);
+      images.push({ fileUrl, previewUrl: fileUrl, width: 0, height: 0 });
+    }
+    const data = images.length ? {
+      fileUrl: images[0].fileUrl,
+      tags: [...entry.querySelectorAll('a[href*="/tag/"]')].map((a) => a.textContent?.trim() ?? "").filter(Boolean),
+      source,
+      images,
+      title: doc.querySelector("h1")?.textContent?.trim() || (doc.querySelector("title")?.textContent?.trim() ?? "")
+    } : {};
+    detailCache$i = { id, data };
+    return data;
+  }
+  const emonl = {
+    is: isEmonlList,
+    posts: fetchPosts$m,
+    detail: fetchDetail$l
+  };
+  function isPhotos18() {
+    return /(^|\.)photos18\.com$/.test(location.hostname);
+  }
+  const POST_PATH_RE$8 = /^\/v\/[a-z0-9]+\/?$/i;
+  function isPhotos18List() {
+    return isPhotos18() && !POST_PATH_RE$8.test(location.pathname);
+  }
+  function listUrl$k(page, tags) {
+    const url = new URL(location.href);
+    url.searchParams.delete("tags");
+    const word = (tags ?? "").trim();
+    if (word) {
+      url.searchParams.set("search", word);
+      url.searchParams.delete("page");
+    } else {
+      if (page > 1)
+        url.searchParams.set("page", String(page));
+      else
+        url.searchParams.delete("page");
+    }
+    return url.href;
+  }
+  function parseCards$h(doc) {
+    return [...doc.querySelectorAll("#videos .card")].flatMap((card) => {
+      const link = card.querySelector("a.visited[href]");
+      const href = link?.getAttribute("href") ?? "";
+      const id = href.match(/^\/v\/([a-z0-9]+)/i)?.[1];
+      if (!id)
+        return [];
+      const img = card.querySelector("img");
+      const rawPreview = img?.getAttribute("src") || img?.getAttribute("data-src") || "";
+      if (!/\/images\/node\//.test(rawPreview))
+        return [];
+      const pct = Number(card.querySelector('div[style*="padding-top"]')?.style.paddingTop.replace("%", "")) || 150;
+      const width = 600;
+      const height = Math.round(width * pct / 100);
+      const title = card.querySelector(".card-body a")?.textContent?.trim() ?? "";
+      return [{
+        id,
+        postView: href,
+        previewUrl: new URL(rawPreview, location.origin).href,
+        fileUrl: "",
+        tags: [],
+        rating: "e",
+        mediaCount: 0,
+        images: [],
+        width,
+        height,
+        aspectRatio: width / height,
+        createdAt: null,
+        title,
+        fileExt: "avif",
+        fileDownloadName: `photos18 ${id} ${title}`.slice(0, 90),
+        fileDownloadText: "[avif]"
+      }];
+    });
+  }
+  async function fetchPosts$l(page, tags) {
+    const resp = await fetch(listUrl$k(page, tags));
+    if (!resp.ok)
+      return [];
+    return parseCards$h(new DOMParser().parseFromString(await resp.text(), "text/html"));
+  }
+  let detailCache$h = null;
+  async function fetchDetail$k(id) {
+    if (detailCache$h?.id === id)
+      return detailCache$h.data;
+    const source = `${location.origin}/v/${id}`;
+    const resp = await fetch(source);
+    if (!resp.ok)
+      return {};
+    const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
+    const seen = /* @__PURE__ */ new Set();
+    const images = [];
+    for (const img of [...doc.querySelectorAll("img")]) {
+      const raw = img.getAttribute("data-src") || img.getAttribute("src") || "";
+      if (!/^https?:\/\/img\.photos18\.com\/images\/image\//.test(raw))
+        continue;
+      const fileUrl = raw.split("?")[0];
+      if (seen.has(fileUrl))
+        continue;
+      seen.add(fileUrl);
+      images.push({ fileUrl, previewUrl: fileUrl, width: 0, height: 0 });
+    }
+    const data = images.length ? {
+      fileUrl: images[0].fileUrl,
+      tags: [...doc.querySelectorAll("label.badge")].map((el) => el.textContent?.trim() ?? "").filter(Boolean),
+      source,
+      images,
+      title: doc.querySelector("h1")?.textContent?.trim() || (doc.querySelector("title")?.textContent?.trim() ?? "")
+    } : {};
+    detailCache$h = { id, data };
+    return data;
+  }
+  const photos18 = {
+    is: isPhotos18List,
+    posts: fetchPosts$l,
+    detail: fetchDetail$k
+  };
+  function isTaotu() {
+    return location.hostname === "taotu.org";
+  }
+  const POST_PATH_RE$7 = /^\/[^/]+\/[^/]+\/(?:[^/]+\/)?$/;
+  function isTaotuList() {
+    return isTaotu() && !POST_PATH_RE$7.test(location.pathname);
+  }
+  function listBase$4() {
+    return location.pathname.replace(/\/page-\d+\.html$/, "/");
+  }
+  let totalPages = 0;
+  function parseCards$g(doc) {
+    const piclist = doc.querySelector("#MainContent_piclist");
+    if (!piclist)
+      return [];
+    return [...piclist.children].flatMap((item) => {
+      const link = item.querySelector("a[href]");
+      const href = link?.getAttribute("href") ?? "";
+      const img = item.querySelector("img");
+      const previewUrl = img?.getAttribute("src") || "";
+      if (!href || !/^https?:\/\/res\.taotu\.org\/.*\/thumbnail\//.test(previewUrl))
+        return [];
+      const title = item.querySelector("h2")?.textContent?.trim() || img?.getAttribute("alt") || "";
+      const id = href.replace(/^https?:\/\/[^/]+/, "").replace(/^\/|\/$/g, "");
+      return [{
+        id,
+        postView: href,
+        previewUrl,
+        fileUrl: "",
+        tags: [],
+        rating: "e",
+        mediaCount: Number(/(\d+)\s*P\b/i.exec(title)?.[1] ?? 0),
+        images: [],
+        width: 320,
+        height: 480,
+        aspectRatio: 320 / 480,
+        createdAt: null,
+        title,
+        fileExt: "jpg",
+        fileDownloadName: `taotu ${title}`.slice(0, 90),
+        fileDownloadText: "[jpg]"
+      }];
+    });
+  }
+  async function fetchPosts$k(page, _tags) {
+    const base = listBase$4();
+    if (page <= 1) {
+      const resp2 = await fetch(`${location.origin}${base}`);
+      if (!resp2.ok)
+        return [];
+      const doc = new DOMParser().parseFromString(await resp2.text(), "text/html");
+      totalPages = Number(/页次\s*(\d+)\s*\/\s*(\d+)/.exec(doc.body?.textContent ?? "")?.[2] ?? 0);
+      return parseCards$g(doc);
+    }
+    if (!totalPages)
+      await fetchPosts$k(1);
+    const sitePage = totalPages + 1 - page;
+    if (sitePage < 1)
+      return [];
+    const resp = await fetch(`${location.origin}${base}page-${sitePage}.html`);
+    if (!resp.ok)
+      return [];
+    return parseCards$g(new DOMParser().parseFromString(await resp.text(), "text/html"));
+  }
+  let detailCache$g = null;
+  async function fetchDetail$j(id) {
+    if (detailCache$g?.id === id)
+      return detailCache$g.data;
+    const source = `${location.origin}/${id}/`;
+    const resp = await fetch(source);
+    if (!resp.ok)
+      return {};
+    const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
+    const piclist = doc.querySelector("#MainContent_piclist");
+    if (!piclist)
+      return {};
+    const seen = /* @__PURE__ */ new Set();
+    const images = [];
+    for (const a of [...piclist.querySelectorAll("a[data-fancybox]")]) {
+      const fileUrl = a.getAttribute("href") ?? "";
+      if (!/^https?:\/\/res\.taotu\.org\/.+\.(?:jpg|png|webp)$/i.test(fileUrl) || /\/thumbnail\//.test(fileUrl))
+        continue;
+      if (seen.has(fileUrl))
+        continue;
+      seen.add(fileUrl);
+      const thumb = a.querySelector("img")?.getAttribute("src") ?? fileUrl;
+      images.push({ fileUrl, previewUrl: thumb, width: 0, height: 0 });
+    }
+    const rawTitle = doc.querySelector("h1")?.textContent?.trim() ?? "";
+    const data = images.length ? {
+      fileUrl: images[0].fileUrl,
+      tags: [],
+      source,
+      images,
+      title: rawTitle || (doc.querySelector("title")?.textContent?.trim() ?? "")
+    } : {};
+    detailCache$g = { id, data };
+    return data;
+  }
+  const taotu = {
+    is: isTaotuList,
+    posts: fetchPosts$k,
+    detail: fetchDetail$j
+  };
+  function isGravureprincess() {
+    return location.hostname === "idol.gravureprincess.date";
+  }
+  const POST_PATH_RE$6 = /^\/20\d\d\/\d{2}\/[^/]+\.html$/;
+  function isGravureprincessPost() {
+    return isGravureprincess() && (POST_PATH_RE$6.test(location.pathname) || /^\/(?:feeds|p)\//.test(location.pathname));
+  }
+  function isGravureprincessList() {
+    return isGravureprincess() && !isGravureprincessPost();
+  }
+  const PAGE_SIZE$1 = 30;
+  function bloggerVariant(url, seg) {
+    return url.replace(/\/(?:[hw]\d+[^/]*|s\d+[^/]*)\//, `${seg}/`);
+  }
+  function parseContentImages(content) {
+    return [...content.matchAll(/src=['"]([^'"]+)['"]/g)].map((m) => m[1]).filter((url) => /^https?:\/\/blogger\.googleusercontent\.com\//.test(url) && !url.includes("sorry-image-not-available"));
+  }
+  const feedDetailCache = /* @__PURE__ */ new Map();
+  function rememberDetail(id, data) {
+    if (feedDetailCache.size >= 200) {
+      const oldest = feedDetailCache.keys().next().value;
+      if (oldest !== void 0)
+        feedDetailCache.delete(oldest);
+    }
+    feedDetailCache.set(id, data);
+  }
+  function parseEntry(entry) {
+    const alt = entry.link?.find((l) => l.rel === "alternate")?.href.replace(/^http:\/\//, "https://") ?? "";
+    if (!alt)
+      return null;
+    const path = new URL(alt).pathname.replace(/^\//, "");
+    if (!path)
+      return null;
+    const title = entry.title?.$t?.trim() ?? "";
+    const rawImages = parseContentImages(entry.content?.$t ?? "");
+    if (!rawImages.length)
+      return null;
+    const images = rawImages.map((fileUrl) => ({
+      fileUrl: bloggerVariant(fileUrl, "/s0"),
+      previewUrl: bloggerVariant(fileUrl, "/s400"),
+      width: 0,
+      height: 0
+    }));
+    rememberDetail(path, {
+      images,
+      tags: (entry.category ?? []).map((c) => c.term ?? "").filter(Boolean),
+      title
+    });
+    const first = images[0];
+    const ext = /\.(jpe?g|png|webp|gif)$/i.exec(first.fileUrl)?.[1]?.toLowerCase() ?? "jpg";
+    return {
+      id: path,
+      postView: alt,
+      previewUrl: bloggerVariant(first.fileUrl, "/s400"),
+      fileUrl: first.fileUrl,
+      tags: (entry.category ?? []).map((c) => c.term ?? "").filter(Boolean),
+      rating: "e",
+      mediaCount: images.length,
+      images,
+      width: 320,
+      height: 480,
+      aspectRatio: 320 / 480,
+      createdAt: entry.published?.$t ?? null,
+      title,
+      fileExt: ext === "jpeg" ? "jpg" : ext,
+      fileDownloadName: `gp ${path.replace(/\.html$/, "")} ${title}`.slice(0, 90),
+      fileDownloadText: `[${ext === "jpeg" ? "jpg" : ext}]`
+    };
+  }
+  async function fetchPosts$j(page, tags) {
+    const url = new URL(`${location.origin}/feeds/posts/default`);
+    url.searchParams.set("alt", "json");
+    url.searchParams.set("max-results", String(PAGE_SIZE$1));
+    url.searchParams.set("start-index", String((page - 1) * PAGE_SIZE$1 + 1));
+    const word = (tags ?? "").trim();
+    if (word)
+      url.searchParams.set("category", word);
+    const resp = await fetch(url.href);
+    if (!resp.ok)
+      return [];
+    const data = await resp.json();
+    const entries = data?.feed?.entry ?? [];
+    return entries.map(parseEntry).filter((p) => p !== null);
+  }
+  let detailCache$f = null;
+  async function fetchDetail$i(id) {
+    if (detailCache$f?.id === id)
+      return detailCache$f.data;
+    const cached = feedDetailCache.get(id);
+    if (cached) {
+      const data2 = {
+        fileUrl: cached.images[0]?.fileUrl,
+        tags: cached.tags,
+        source: `${location.origin}/${id}`,
+        images: cached.images,
+        title: cached.title
+      };
+      detailCache$f = { id, data: data2 };
+      return data2;
+    }
+    const source = `${location.origin}/${id}`;
+    const resp = await fetch(source);
+    if (!resp.ok)
+      return {};
+    const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
+    const seen = /* @__PURE__ */ new Set();
+    const images = [];
+    for (const img of [...doc.querySelectorAll(".separator img")]) {
+      const raw = img.getAttribute("src") || "";
+      if (!/^https?:\/\/blogger\.googleusercontent\.com\//.test(raw) || seen.has(raw))
+        continue;
+      seen.add(raw);
+      const fileUrl = bloggerVariant(raw, "/s0");
+      images.push({ fileUrl, previewUrl: bloggerVariant(raw, "/s400"), width: 0, height: 0 });
+    }
+    const data = images.length ? {
+      fileUrl: images[0].fileUrl,
+      tags: [...doc.querySelectorAll('a[rel="tag"]')].map((a) => a.textContent?.trim() ?? "").filter(Boolean),
+      source,
+      images,
+      title: doc.querySelector(".post-title, h1")?.textContent?.trim() || (doc.querySelector("title")?.textContent?.trim() ?? "")
+    } : {};
+    detailCache$f = { id, data };
+    return data;
+  }
+  const gravureprincess = {
+    is: isGravureprincessList,
+    posts: fetchPosts$j,
+    detail: fetchDetail$i
+  };
+  function isFoamgirl() {
+    return location.hostname === "foamgirl.net";
+  }
+  const POST_PATH_RE$5 = /^\/\d+(?:_\d+)?\.html\/?$/;
+  function isFoamgirlList() {
+    return isFoamgirl() && !POST_PATH_RE$5.test(location.pathname);
+  }
+  function listBase$3() {
+    return location.pathname.replace(/\/page\/\d+\/?$/, "/");
+  }
+  function listUrl$j(page, tags) {
+    const url = new URL(location.href);
+    url.searchParams.delete("page");
+    url.searchParams.delete("paged");
+    let pathname = listBase$3();
+    const word = (tags ?? "").trim();
+    if (word) {
+      url.searchParams.set("s", word);
+      pathname = "/";
+    }
+    if (page > 1) {
+      pathname = `${pathname.endsWith("/") ? pathname : `${pathname}/`}page/${page}/`;
+    }
+    url.pathname = pathname;
+    return url.href;
+  }
+  function parseCards$f(doc) {
+    return [...doc.querySelectorAll("li.i_list")].flatMap((li) => {
+      if (!/\bformatimage\b/.test(li.className))
+        return [];
+      const link = li.querySelector("a.thumb-srcbox[href]");
+      const href = link?.getAttribute("href") ?? "";
+      const img = li.querySelector("img.waitpic");
+      const previewUrl = img?.getAttribute("data-original") || "";
+      if (!/^https?:\/\/cdn\.foamgirl\.net\/.+!\d+x\d+$/.test(previewUrl))
+        return [];
+      const id = href.replace(/^https?:\/\/[^/]+/, "").replace(/^\/|\.html$/g, "");
+      if (!/^\d+$/.test(id))
+        return [];
+      const title = li.querySelector("a.meta-title")?.textContent?.trim() || img?.getAttribute("alt")?.trim() || "";
+      const mediaCount = Number(li.querySelector(".postlist-imagenum span")?.textContent?.trim() ?? 0);
+      return [{
+        id,
+        postView: href,
+        previewUrl,
+        fileUrl: "",
+        tags: [],
+        rating: "e",
+        mediaCount,
+        images: [],
+        width: 320,
+        height: 440,
+        aspectRatio: 320 / 440,
+        createdAt: null,
+        title,
+        fileExt: previewUrl.split(".").pop()?.replace(/!.*/, "") ?? "jpg",
+        fileDownloadName: `foamgirl ${id} ${title}`.slice(0, 90),
+        fileDownloadText: "[preview]"
+      }];
+    });
+  }
+  async function fetchPosts$i(page, tags) {
+    const resp = await fetch(listUrl$j(page, tags));
+    if (!resp.ok)
+      return [];
+    return parseCards$f(new DOMParser().parseFromString(await resp.text(), "text/html"));
+  }
+  let detailCache$e = null;
+  async function fetchDetail$h(id) {
+    if (detailCache$e?.id === id)
+      return detailCache$e.data;
+    const origin = location.origin;
+    const source = `${origin}/${id}.html`;
+    const collect = (doc2) => [...doc2.querySelectorAll("a.imageclick-imgbox")].map((a) => a.getAttribute("href") ?? "").filter((url) => /^https?:\/\/cdn\.foamgirl\.net\//.test(url));
+    const resp = await fetch(source);
+    if (!resp.ok)
+      return {};
+    const html = await resp.text();
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const pageLinks = [...new Set([...html.matchAll(new RegExp(`${id}_(\\d+)\\.html`, "g"))].map((m) => Number(m[1])))].filter((n) => n > 1);
+    const maxPage = pageLinks.length ? Math.max(...pageLinks) : 1;
+    const urls = collect(doc);
+    for (let n = 2; n <= maxPage; n++) {
+      const r = await fetch(`${origin}/${id}_${n}.html`);
+      if (!r.ok)
+        break;
+      urls.push(...collect(new DOMParser().parseFromString(await r.text(), "text/html")));
+    }
+    const seen = /* @__PURE__ */ new Set();
+    const images = [];
+    for (const fileUrl of urls) {
+      if (seen.has(fileUrl))
+        continue;
+      seen.add(fileUrl);
+      images.push({ fileUrl, previewUrl: fileUrl, width: 0, height: 0 });
+    }
+    const data = images.length ? {
+      fileUrl: images[0].fileUrl,
+      tags: [...doc.querySelectorAll(".single-tags a")].map((a) => a.textContent?.trim() ?? "").filter(Boolean),
+      source,
+      images,
+      title: doc.querySelector("h1")?.textContent?.trim() || (doc.querySelector("title")?.textContent?.trim() ?? "")
+    } : {};
+    detailCache$e = { id, data };
+    return data;
+  }
+  const foamgirl = {
+    is: isFoamgirlList,
+    posts: fetchPosts$i,
+    detail: fetchDetail$h
+  };
+  function isCydmyz() {
+    return location.hostname === "cydmyz.com";
+  }
+  const POST_PATH_RE$4 = /^\/\d+\.html\/?$/;
+  function isCydmyzList() {
+    return isCydmyz() && !POST_PATH_RE$4.test(location.pathname);
+  }
+  function listBase$2() {
+    return location.pathname.replace(/\/page\/\d+$/, "/");
+  }
+  function listUrl$i(page, tags) {
+    const word = (tags ?? "").trim();
+    if (word)
+      return `${location.origin}/search/${encodeURIComponent(word)}`;
+    if (page <= 1)
+      return `${location.origin}${listBase$2()}`;
+    return `${location.origin}${listBase$2()}page/${page}`;
+  }
+  function parseCards$e(doc) {
+    return [...doc.querySelectorAll("article.post-item")].flatMap((article) => {
+      const link = article.querySelector("a.media-img[href]");
+      const href = link?.getAttribute("href") ?? "";
+      const previewUrl = link?.getAttribute("data-bg") ?? "";
+      if (!href || !/^https?:\/\//.test(previewUrl))
+        return [];
+      const title = link.getAttribute("title")?.trim() || "";
+      const id = href.replace(/^https?:\/\/[^/]+/, "").replace(/^\/|\.html$/g, "");
+      if (!/^\d+$/.test(id))
+        return [];
+      return [{
+        id,
+        postView: href,
+        previewUrl,
+        fileUrl: "",
+        tags: [],
+        rating: "e",
+        mediaCount: Number(/\[(\d+)P/.exec(title)?.[1] ?? 0),
+        images: [],
+        width: 600,
+        height: 400,
+        aspectRatio: 600 / 400,
+        createdAt: null,
+        title,
+        fileExt: "webp",
+        fileDownloadName: `cydmyz ${id} ${title}`.slice(0, 90),
+        fileDownloadText: "[preview]"
+      }];
+    });
+  }
+  async function fetchPosts$h(page, tags) {
+    const resp = await fetch(listUrl$i(page, tags));
+    if (!resp.ok)
+      return [];
+    return parseCards$e(new DOMParser().parseFromString(await resp.text(), "text/html"));
+  }
+  let detailCache$d = null;
+  async function fetchDetail$g(id) {
+    if (detailCache$d?.id === id)
+      return detailCache$d.data;
+    const source = `${location.origin}/${id}.html`;
+    const resp = await fetch(source);
+    if (!resp.ok)
+      return {};
+    const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
+    const content = doc.querySelector("article.post-content");
+    if (!content)
+      return {};
+    const seen = /* @__PURE__ */ new Set();
+    const images = [];
+    for (const img of [...content.querySelectorAll("img")]) {
+      const fileUrl = img.getAttribute("src") || "";
+      if (!/^https?:\/\/.+\.(?:jpe?g|png|webp)$/i.test(fileUrl) || seen.has(fileUrl))
+        continue;
+      seen.add(fileUrl);
+      images.push({ fileUrl, previewUrl: fileUrl, width: 0, height: 0 });
+    }
+    const rawTitle = doc.querySelector("h1")?.textContent?.trim() ?? "";
+    const data = images.length ? {
+      fileUrl: images[0].fileUrl,
+      tags: [...doc.querySelectorAll('a[href*="/tag/"]')].map((a) => a.textContent?.trim() ?? "").filter(Boolean),
+      source,
+      images,
+      title: rawTitle || (doc.querySelector("title")?.textContent?.trim() ?? "")
+    } : {};
+    detailCache$d = { id, data };
+    return data;
+  }
+  const cydmyz = {
+    is: isCydmyzList,
+    posts: fetchPosts$h,
+    detail: fetchDetail$g
+  };
+  function isHotgirlchina() {
+    return location.hostname === "hotgirlchina.com";
+  }
+  const LIST_PATH_RE$8 = /^\/(?:|page\/\d+\/?|(?:category|tag)\/[^/]+(?:\/page\/\d+\/?)?)\/?$/;
+  function isHotgirlchinaList() {
+    return isHotgirlchina() && LIST_PATH_RE$8.test(location.pathname);
+  }
+  function listBase$1() {
+    return location.pathname.replace(/\/page\/\d+\/?$/, "/");
+  }
+  function listUrl$h(page, tags) {
+    const url = new URL(location.href);
+    url.searchParams.delete("page");
+    url.searchParams.delete("paged");
+    let pathname = listBase$1();
+    const word = (tags ?? "").trim();
+    if (word) {
+      pathname = `/tag/${encodeURIComponent(word)}/`;
+      url.search = "";
+    }
+    if (page > 1)
+      pathname = `${pathname.replace(/\/$/, "")}/page/${page}/`;
+    url.pathname = pathname;
+    return url.href;
+  }
+  function parseCards$d(doc) {
+    return [...doc.querySelectorAll(".featured-image")].flatMap((box) => {
+      const link = box.querySelector("a.post-thumbnail-link[href]");
+      const img = box.querySelector("img.card-thumbnail");
+      const href = link?.getAttribute("href") ?? "";
+      const previewUrl = img?.getAttribute("src") ?? "";
+      if (!href || !/\/wp-content\/uploads\/galleries\/.+\.(?:jpe?g|webp|png)$/i.test(previewUrl))
+        return [];
+      const title = img?.getAttribute("alt")?.trim() || link.getAttribute("aria-label")?.trim() || "";
+      const id = href.replace(/^\/|\/$/g, "");
+      return [{
+        id,
+        postView: `${location.origin}/${id}/`,
+        previewUrl: new URL(previewUrl, location.origin).href,
+        fileUrl: "",
+        tags: [],
+        rating: "e",
+        mediaCount: Number(/\((\d+)\s*photos?\)/i.exec(title)?.[1] ?? 0),
+        images: [],
+        width: 1024,
+        height: 1536,
+        aspectRatio: 1024 / 1536,
+        createdAt: null,
+        title,
+        fileExt: previewUrl.split(".").pop() ?? "jpg",
+        fileDownloadName: `hgc ${title}`.slice(0, 90),
+        fileDownloadText: "[preview]"
+      }];
+    });
+  }
+  async function fetchPosts$g(page, tags) {
+    const resp = await fetch(listUrl$h(page, tags));
+    if (!resp.ok)
+      return [];
+    return parseCards$d(new DOMParser().parseFromString(await resp.text(), "text/html"));
+  }
+  let detailCache$c = null;
+  async function fetchDetail$f(id) {
+    if (detailCache$c?.id === id)
+      return detailCache$c.data;
+    const source = `${location.origin}/${id}/`;
+    const resp = await fetch(source);
+    if (!resp.ok)
+      return {};
+    const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
+    const seen = /* @__PURE__ */ new Set();
+    const images = [];
+    for (const a of [...doc.querySelectorAll(".photo-gallery a.gallery-link[href]")]) {
+      const fileUrl = new URL(a.getAttribute("href"), location.origin).href;
+      if (!/\.(?:jpe?g|png|webp)$/i.test(fileUrl) || seen.has(fileUrl))
+        continue;
+      seen.add(fileUrl);
+      images.push({ fileUrl, previewUrl: fileUrl, width: 0, height: 0 });
+    }
+    const rawTitle = doc.querySelector("h1.entry-title")?.textContent?.trim() ?? "";
+    const data = images.length ? {
+      fileUrl: images[0].fileUrl,
+      tags: [...doc.querySelectorAll('a[rel="tag"]')].map((a) => a.textContent?.trim() ?? "").filter(Boolean),
+      source,
+      images,
+      title: rawTitle || (doc.querySelector("title")?.textContent?.trim() ?? "")
+    } : {};
+    detailCache$c = { id, data };
+    return data;
+  }
+  const hotgirlchina = {
+    is: isHotgirlchinaList,
+    posts: fetchPosts$g,
+    detail: fetchDetail$f
+  };
+  function is8se() {
+    return /(^|\.)8se\.me$/.test(location.hostname);
+  }
+  const LIST_PATH_RE$7 = /^\/photos\/\d+\.html$/;
+  function is8seList() {
+    return is8se() && LIST_PATH_RE$7.test(location.pathname);
+  }
+  function bgOf(el) {
+    const style = el.getAttribute("style") || "";
+    const raw = (style.match(/url\(\s*['"]?([^'")]+)['"]?\s*\)/) || [])[1] ?? "";
+    return raw.replace(/["']/g, "").trim();
+  }
+  function parseCards$c(doc) {
+    return [...doc.querySelectorAll('a[href*="/photo/id-"]')].flatMap((a) => {
+      const href = a.getAttribute("href") ?? "";
+      const hex = /\/photo\/id-([0-9a-f]+)\.html/.exec(href)?.[1] ?? "";
+      if (!hex)
+        return [];
+      const bgEl = a.querySelector('[style*="background-image"]') ?? a;
+      const previewUrl = bgOf(bgEl);
+      if (!/^https?:\/\/img\.xchina\.io\/photos\/[0-9a-f]+\/\d+_\d+x\d+\.webp/.test(previewUrl))
+        return [];
+      const title = a.getAttribute("title")?.trim() || a.textContent?.trim() || "";
+      return [{
+        id: hex,
+        postView: `${location.origin}/photo/id-${hex}.html`,
+        previewUrl,
+        fileUrl: "",
+        tags: [],
+        rating: "e",
+        mediaCount: 0,
+        images: [],
+        width: 600,
+        height: 899,
+        aspectRatio: 600 / 899,
+        createdAt: null,
+        title,
+        fileExt: "webp",
+        fileDownloadName: `8se ${hex} ${title}`.slice(0, 90),
+        fileDownloadText: "[webp]"
+      }];
+    });
+  }
+  async function fetchPosts$f(page, _tags) {
+    const resp = await fetch(`${location.origin}/photos/${page}.html`);
+    if (!resp.ok)
+      return [];
+    return parseCards$c(new DOMParser().parseFromString(await resp.text(), "text/html"));
+  }
+  let detailCache$b = null;
+  function collectIndexes(html, hex) {
+    return [...new Set([...html.matchAll(new RegExp(`img\\.xchina\\.io/photos/${hex}/(\\d+)_\\d+x\\d+\\.webp`, "g"))].map((m) => m[1]))];
+  }
+  async function fetchDetail$e(id) {
+    if (detailCache$b?.id === id)
+      return detailCache$b.data;
+    const origin = location.origin;
+    const base = `${origin}/photo/id-${id}.html`;
+    const first = await fetch(base);
+    if (!first.ok)
+      return {};
+    const firstHtml = await first.text();
+    const doc = new DOMParser().parseFromString(firstHtml, "text/html");
+    const pages = [...new Set([...firstHtml.matchAll(new RegExp(`/photo/id-${id}/(\\d+)\\.html`, "g"))].map((m) => Number(m[1])))].filter((n) => n > 1);
+    const maxPage = pages.length ? Math.max(...pages) : 1;
+    const indexes = collectIndexes(firstHtml, id);
+    for (let p = 2; p <= maxPage; p++) {
+      const r = await fetch(`${origin}/photo/id-${id}/${p}.html`);
+      if (!r.ok)
+        break;
+      indexes.push(...collectIndexes(await r.text(), id));
+    }
+    const seen = /* @__PURE__ */ new Set();
+    const images = [];
+    for (const n of indexes) {
+      const fileUrl = `https://img.xchina.io/photos/${id}/${n}.jpg`;
+      if (seen.has(fileUrl))
+        continue;
+      seen.add(fileUrl);
+      images.push({
+        fileUrl,
+        previewUrl: `https://img.xchina.io/photos/${id}/${n}_600x0.webp`,
+        width: 0,
+        height: 0
+      });
+    }
+    const rawTitle = (doc.querySelector("title")?.textContent?.trim() ?? "").replace(/\s*-\s*8色人体摄影$/, "");
+    const data = images.length ? {
+      fileUrl: images[0].fileUrl,
+      tags: [...doc.querySelectorAll('.breadcrumb a, [class*="breadcrumb"] a')].map((a) => a.textContent?.trim() ?? "").filter((t) => t && t !== "\u9996\u9875"),
+      source: base,
+      images,
+      title: rawTitle
+    } : {};
+    detailCache$b = { id, data };
+    return data;
+  }
+  const eightSe = {
+    is: is8seList,
+    posts: fetchPosts$f,
+    detail: fetchDetail$e
+  };
+  function isNlegs() {
+    return /(^|\.)nlegs\.com$/.test(location.hostname);
+  }
+  const LIST_PATH_RE$6 = /^\/(?:|(?:model|photo)\/\d+\.html)$/;
+  function isNlegsList() {
+    return isNlegs() && LIST_PATH_RE$6.test(location.pathname);
+  }
+  function parseCards$b(doc) {
+    return [...doc.querySelectorAll('a[href^="/girl/"]')].flatMap((a) => {
+      const href = a.getAttribute("href") ?? "";
+      const id = /\/girl\/(\d+)\.html/.exec(href)?.[1] ?? "";
+      if (!id)
+        return [];
+      const bgEl = a.querySelector('.img-div[style*="background-image"]') ?? a;
+      const style = bgEl.getAttribute("style") || "";
+      const previewUrl = ((style.match(/url\(\s*['"]?([^'")]+)['"]?\s*\)/) || [])[1] ?? "").replace(/["']/g, "").trim();
+      if (!/^data:image\/webp;base64,/.test(previewUrl))
+        return [];
+      return [{
+        id,
+        postView: `${location.origin}/girl/${id}.html`,
+        previewUrl,
+        fileUrl: "",
+        tags: [],
+        rating: "e",
+        mediaCount: 0,
+        images: [],
+        width: 400,
+        height: 600,
+        aspectRatio: 400 / 600,
+        createdAt: null,
+        title: "",
+        fileExt: "webp",
+        fileDownloadName: `nlegs ${id}`,
+        fileDownloadText: "[webp]"
+      }];
+    });
+  }
+  function listUrl$g(page) {
+    const m = /^\/(model|photo)\/(\d+)\.html$/.exec(location.pathname);
+    if (m) {
+      return `${location.origin}/${m[1]}/${page}.html`;
+    }
+    return page <= 1 ? `${location.origin}/` : `${location.origin}/model/${page}.html`;
+  }
+  async function fetchPosts$e(page, _tags) {
+    const resp = await fetch(listUrl$g(page));
+    if (!resp.ok)
+      return [];
+    return parseCards$b(new DOMParser().parseFromString(await resp.text(), "text/html"));
+  }
+  let detailCache$a = null;
+  function extractFullImage(html) {
+    const m = /data:image\/webp;base64,([A-Za-z0-9+/=]{500,})/.exec(html);
+    return m ? `data:image/webp;base64,${m[1]}` : "";
+  }
+  async function fetchTokensFull(tokens) {
+    const results = new Array(tokens.length).fill(null);
+    let consecutiveMiss = 0;
+    const CHUNK = 4;
+    for (let i = 0; i < tokens.length; i += CHUNK) {
+      if (consecutiveMiss >= 6)
+        break;
+      const batch = tokens.slice(i, i + CHUNK);
+      const part = await Promise.all(batch.map(async (token) => {
+        try {
+          const r = await fetch(`${location.origin}/image.aspx?url=${token}`);
+          if (!r.ok)
+            return null;
+          return extractFullImage(await r.text());
+        } catch {
+          return null;
+        }
+      }));
+      part.forEach((v, j) => {
+        results[i + j] = v;
+        consecutiveMiss = v ? 0 : consecutiveMiss + 1;
+      });
+    }
+    return results;
+  }
+  async function fetchDetail$d(id) {
+    if (detailCache$a?.id === id)
+      return detailCache$a.data;
+    const source = `${location.origin}/girl/${id}.html`;
+    const resp = await fetch(source);
+    if (!resp.ok)
+      return {};
+    const html = await resp.text();
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const thumbs = [...doc.querySelectorAll('a.thumbnail[href*="/image.aspx?url="]')].map((a) => {
+      const token = (/url=([A-Za-z0-9_-]+)/.exec(a.getAttribute("href") ?? "") || [])[1] ?? "";
+      const style = (a.querySelector(".img-div") ?? a).getAttribute("style") || "";
+      const previewUrl = ((style.match(/url\(\s*['"]?([^'")]+)['"]?\s*\)/) || [])[1] ?? "").replace(/["']/g, "").trim();
+      return { token, previewUrl };
+    }).filter((t) => t.token && /^data:image\//.test(t.previewUrl));
+    if (!thumbs.length)
+      return {};
+    const fulls = await fetchTokensFull(thumbs.map((t) => t.token));
+    const images = [];
+    fulls.forEach((full, i) => {
+      if (!full)
+        return;
+      images.push({ fileUrl: full, previewUrl: thumbs[i].previewUrl, width: 0, height: 0 });
+    });
+    const rawTitle = (/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "").replace(/\s*\|\s*www\.nlegs\.com\s*$/, "").trim();
+    Number(/\[(\d+)P\]/.exec(rawTitle)?.[1] ?? 0);
+    const data = images.length ? {
+      fileUrl: images[0].fileUrl,
+      tags: [],
+      source,
+      images,
+      title: rawTitle
+    } : {};
+    detailCache$a = { id, data };
+    return data;
+  }
+  const nlegs = {
+    is: isNlegsList,
+    posts: fetchPosts$e,
+    detail: fetchDetail$d
+  };
+  function isCosblay() {
+    return /(^|\.)cosblay\.com$/.test(location.hostname);
+  }
+  const POST_PATH_RE$3 = /^\/\d+\.html\/?$/;
+  function isCosblayList() {
+    return isCosblay() && !POST_PATH_RE$3.test(location.pathname);
+  }
+  function listBase() {
+    return location.pathname.replace(/\/page\/?\d*\/?$/, "/");
+  }
+  function listUrl$f(page) {
+    if (page <= 1)
+      return `${location.origin}${listBase()}`;
+    return `${location.origin}${listBase().replace(/\/$/, "")}/page/${page}/`;
+  }
+  function parseCards$a(doc) {
+    return [...doc.querySelectorAll('article[id^="post-"]')].flatMap((article) => {
+      const link = article.querySelector(".post-image a[href]");
+      const href = link?.getAttribute("href") ?? "";
+      const img = link?.querySelector("img");
+      const previewUrl = img?.getAttribute("src") ?? "";
+      if (!href || !/^https?:\/\/.+\.(?:jpe?g|png|webp)$/i.test(previewUrl))
+        return [];
+      const id = /\/(\d+)\.html/.exec(href)?.[1] ?? "";
+      if (!id)
+        return [];
+      const title = article.querySelector(".entry-title")?.textContent?.trim() ?? "";
+      const width = Number(img.getAttribute("width")) || 1024;
+      const height = Number(img.getAttribute("height")) || 1536;
+      return [{
+        id,
+        postView: href,
+        previewUrl,
+        fileUrl: "",
+        tags: [],
+        rating: "e",
+        mediaCount: 0,
+        images: [],
+        width,
+        height,
+        aspectRatio: width / height,
+        createdAt: null,
+        title,
+        fileExt: "webp",
+        fileDownloadName: `cosblay ${id} ${title}`.slice(0, 90),
+        fileDownloadText: "[webp]"
+      }];
+    });
+  }
+  function decodeHtml(s) {
+    return new DOMParser().parseFromString(s, "text/html").documentElement.textContent ?? "";
+  }
+  function parseRestPosts(items) {
+    return items.flatMap((item) => {
+      const id = String(item.id);
+      const href = item.link || `${location.origin}/${id}.html`;
+      const media = item._embedded?.["wp:featuredmedia"]?.[0];
+      const sizes = media?.media_details?.sizes;
+      const previewUrl = sizes?.medium_large?.source_url || sizes?.large?.source_url || sizes?.medium?.source_url || media?.source_url || "";
+      if (!/^https?:\/\/.+\.(?:jpe?g|png|webp)$/i.test(previewUrl))
+        return [];
+      const title = decodeHtml(item.title?.rendered ?? "");
+      const createdAt = item.date ? new Date(item.date).getTime() : null;
+      return [{
+        id,
+        postView: href,
+        previewUrl,
+        fileUrl: "",
+        tags: [],
+        rating: "e",
+        mediaCount: 0,
+        images: [],
+        width: 1024,
+        height: 1536,
+        aspectRatio: 1024 / 1536,
+        createdAt,
+        title,
+        fileExt: "webp",
+        fileDownloadName: `cosblay ${id} ${title}`.slice(0, 90),
+        fileDownloadText: "[webp]"
+      }];
+    });
+  }
+  async function fetchPosts$d(page, tags) {
+    const word = (tags ?? "").trim();
+    if (word) {
+      const url = `${location.origin}/wp-json/wp/v2/posts?search=${encodeURIComponent(word)}&_embed=1&per_page=32&page=${page}`;
+      const resp2 = await fetch(url);
+      if (!resp2.ok)
+        return [];
+      return parseRestPosts(await resp2.json());
+    }
+    const resp = await fetch(listUrl$f(page));
+    if (!resp.ok)
+      return [];
+    return parseCards$a(new DOMParser().parseFromString(await resp.text(), "text/html"));
+  }
+  let detailCache$9 = null;
+  async function fetchDetail$c(id) {
+    if (detailCache$9?.id === id)
+      return detailCache$9.data;
+    const source = `${location.origin}/${id}.html`;
+    const resp = await fetch(source);
+    if (!resp.ok)
+      return {};
+    const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
+    const content = doc.querySelector(".entry-content");
+    if (!content)
+      return {};
+    const seen = /* @__PURE__ */ new Set();
+    const images = [];
+    for (const img of [...content.querySelectorAll("img")]) {
+      const fileUrl = img.getAttribute("src") || "";
+      if (!/^https?:\/\/c\d+\.cosblay\.com\/.+\.(?:jpe?g|png|webp)$/i.test(fileUrl) || seen.has(fileUrl))
+        continue;
+      seen.add(fileUrl);
+      images.push({ fileUrl, previewUrl: fileUrl, width: 0, height: 0 });
+    }
+    const rawTitle = decodeHtml(doc.querySelector("h1")?.textContent?.trim() || doc.querySelector("title")?.textContent?.trim() || "");
+    const data = images.length ? {
+      fileUrl: images[0].fileUrl,
+      tags: [...doc.querySelectorAll('a[href*="/tag/"]')].map((a) => a.textContent?.trim() ?? "").filter(Boolean),
+      source,
+      images,
+      title: rawTitle
+    } : {};
+    detailCache$9 = { id, data };
+    return data;
+  }
+  const cosblay = {
+    is: isCosblayList,
+    posts: fetchPosts$d,
+    detail: fetchDetail$c
   };
   function isAnihonetwallpaperPage() {
     return location.hostname == "anihonetwallpaper.com";
@@ -7675,6 +9532,168 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       pageLimit: 20,
       sampleDownload: true,
       match: ["https://gsbooru.org/*"]
+    },
+    {
+      key: "4kup.net",
+      hosts: ["4kup.net"],
+      navHost: "4kup.net",
+      title: "4kup",
+      pageLimit: 18,
+      match: ["https://4kup.net/*"]
+    },
+    {
+      key: "jrants.com",
+      hosts: ["jrants.com", "www.jrants.com"],
+      navHost: "jrants.com",
+      title: "\u9752\u5E74\u7F8E\u5716",
+      pageLimit: 30,
+      match: ["https://jrants.com/*", "https://www.jrants.com/*"]
+    },
+    {
+      key: "www.xxiav.com",
+      hosts: ["www.xxiav.com"],
+      navHost: "www.xxiav.com",
+      title: "XXIAV\u5BEB\u771F\u9928",
+      pageLimit: 40,
+      match: ["https://www.xxiav.com/*"]
+    },
+    {
+      key: "ikanins.com",
+      hosts: ["www.ikanins.com"],
+      navHost: "www.ikanins.com",
+      title: "Ikanins",
+      pageLimit: 20,
+      match: ["https://www.ikanins.com/*", "https://ikanins.com/*"]
+    },
+    {
+      key: "nvshenji.xyz",
+      hosts: ["nvshenji.xyz"],
+      navHost: "nvshenji.xyz",
+      title: "\u5973\u795E\u96C6",
+      pageLimit: 20,
+      match: ["https://nvshenji.xyz/*"]
+    },
+    {
+      key: "hotgirl.asia",
+      hosts: ["hotgirl.asia"],
+      navHost: "hotgirl.asia",
+      title: "HotGirl.asia",
+      pageLimit: 48,
+      tagSearch: false,
+      match: ["https://hotgirl.asia/*"]
+    },
+    {
+      key: "aagfans.net",
+      hosts: ["aagfans.net"],
+      navHost: "aagfans.net",
+      title: "AAG Fans",
+      pageLimit: 40,
+      match: ["https://aagfans.net/*"]
+    },
+    {
+      key: "buondua.com",
+      hosts: ["buondua.com"],
+      navHost: "buondua.com",
+      title: "Buondua",
+      pageLimit: 20,
+      tagSearch: false,
+      match: ["https://buondua.com/*"]
+    },
+    {
+      key: "lovecutes.com",
+      hosts: ["www.lovecutes.com", "lovecutes.com"],
+      navHost: "www.lovecutes.com",
+      title: "LoveCutes",
+      pageLimit: 16,
+      tagSearch: false,
+      match: ["https://www.lovecutes.com/*", "https://lovecutes.com/*"]
+    },
+    {
+      key: "taotu.org",
+      hosts: ["taotu.org"],
+      navHost: "taotu.org",
+      title: "\u5957\u56FE\u7F51",
+      pageLimit: 42,
+      tagSearch: false,
+      match: ["https://taotu.org/*"]
+    },
+    {
+      key: "www.photos18.com",
+      hosts: ["www.photos18.com", "photos18.com"],
+      navHost: "www.photos18.com",
+      title: "Photos18",
+      pageLimit: 100,
+      match: ["https://www.photos18.com/*", "https://photos18.com/*"]
+    },
+    {
+      key: "www.emonl.com",
+      hosts: ["www.emonl.com", "emonl.com"],
+      navHost: "www.emonl.com",
+      title: "\u6AB8\u6AAC\u76AE",
+      pageLimit: 20,
+      tagSearch: false,
+      match: ["https://www.emonl.com/*", "https://emonl.com/*"]
+    },
+    {
+      key: "idol.gravureprincess.date",
+      hosts: ["idol.gravureprincess.date"],
+      navHost: "idol.gravureprincess.date",
+      title: "Gravure Princess",
+      pageLimit: 30,
+      match: ["https://idol.gravureprincess.date/*"]
+    },
+    {
+      key: "foamgirl.net",
+      hosts: ["foamgirl.net"],
+      navHost: "foamgirl.net",
+      title: "FoamGirl",
+      pageLimit: 20,
+      partialSupport: true,
+      match: ["https://foamgirl.net/*"]
+    },
+    {
+      key: "cydmyz.com",
+      hosts: ["cydmyz.com"],
+      navHost: "cydmyz.com",
+      title: "ACG\u8D44\u6E90\u7F51",
+      pageLimit: 20,
+      partialSupport: true,
+      match: ["https://cydmyz.com/*"]
+    },
+    {
+      key: "hotgirlchina.com",
+      hosts: ["hotgirlchina.com"],
+      navHost: "hotgirlchina.com",
+      title: "Hot Girl China",
+      pageLimit: 30,
+      partialSupport: true,
+      match: ["https://hotgirlchina.com/*"]
+    },
+    {
+      key: "8se.me",
+      hosts: ["8se.me", "tw.8se.me"],
+      navHost: "8se.me",
+      title: "8\u8272\u4EBA\u4F53",
+      pageLimit: 12,
+      tagSearch: false,
+      match: ["https://8se.me/*", "https://tw.8se.me/*"]
+    },
+    {
+      key: "www.nlegs.com",
+      hosts: ["www.nlegs.com"],
+      navHost: "www.nlegs.com",
+      title: "Nlegs",
+      pageLimit: 30,
+      tagSearch: false,
+      match: ["https://www.nlegs.com/*"]
+    },
+    {
+      key: "cosblay.com",
+      hosts: ["cosblay.com", "www.cosblay.com"],
+      navHost: "cosblay.com",
+      title: "CosBlay",
+      pageLimit: 32,
+      match: ["https://cosblay.com/*", "https://www.cosblay.com/*"]
     }
   ];
   function normalizeHost(host) {
@@ -7789,7 +9808,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       return null;
     return paths[paths.length - 1] ?? null;
   }
-  function listUrl$c(page, tags) {
+  function listUrl$e(page, tags) {
     const suffix = page > 1 ? `page/${page}/` : "";
     const categoryPath = resolveCategoryPath(tags);
     if (categoryPath)
@@ -7842,7 +9861,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
     });
   }
   async function fetchListPosts$3(page, tags) {
-    const resp = await fetch(listUrl$c(page, tags));
+    const resp = await fetch(listUrl$e(page, tags));
     if (!resp.ok)
       return [];
     const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
@@ -7993,7 +10012,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       return null;
     return paths[paths.length - 1] ?? null;
   }
-  function listUrl$b(page, tags) {
+  function listUrl$d(page, tags) {
     const suffix = page > 1 ? `page/${page}/` : "";
     const rankPath = resolveRankPath(tags);
     if (rankPath)
@@ -8033,7 +10052,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
     return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
   }
   async function fetchListPosts$2(page, tags) {
-    const resp = await fetch(listUrl$b(page, tags));
+    const resp = await fetch(listUrl$d(page, tags));
     if (!resp.ok)
       return [];
     const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
@@ -8102,7 +10121,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
     imageCache.set(slug, result);
     return result;
   }
-  async function fetchDetail$9(id) {
+  async function fetchDetail$b(id) {
     const slug = id.replace(/-\d+$/, "") || articleSlug();
     const { images, title, tags } = await loadImages(slug);
     if (images.length === 0)
@@ -8145,15 +10164,15 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       };
     });
   }
-  async function fetchPosts$a(page, tags) {
+  async function fetchPosts$c(page, tags) {
     if (isHentaiCosplayArticle())
       return fetchArticlePosts$1(page);
     return fetchListPosts$2(page, tags);
   }
   const hentaiCosplay = {
     is: isHentaiCosplay,
-    posts: fetchPosts$a,
-    detail: fetchDetail$9
+    posts: fetchPosts$c,
+    detail: fetchDetail$b
   };
   const ORIGIN$9 = "https://www.hentaiclub.net";
   const CHUNK_SIZE$1 = 30;
@@ -8190,7 +10209,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       return null;
     return hits[hits.length - 1] ?? null;
   }
-  function listUrl$a(page, sort) {
+  function listUrl$c(page, sort) {
     if (sort) {
       if (sort.path === "/")
         return `${ORIGIN$9}${page > 1 ? `/page/${page}/` : "/"}`;
@@ -8216,14 +10235,14 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       const resp2 = await fetch(`${ORIGIN$9}/`, { method: "POST", body });
       if (!resp2.ok)
         return [];
-      return parseCards$7(new DOMParser().parseFromString(await resp2.text(), "text/html"));
+      return parseCards$9(new DOMParser().parseFromString(await resp2.text(), "text/html"));
     }
-    const resp = await fetch(listUrl$a(page, sort));
+    const resp = await fetch(listUrl$c(page, sort));
     if (!resp.ok)
       return [];
-    return parseCards$7(new DOMParser().parseFromString(await resp.text(), "text/html"));
+    return parseCards$9(new DOMParser().parseFromString(await resp.text(), "text/html"));
   }
-  function parseCards$7(doc) {
+  function parseCards$9(doc) {
     return Array.from(doc.querySelectorAll(".item")).flatMap((card) => {
       const href = card.querySelector("a.item-link[href]")?.getAttribute("href") ?? "";
       const img = card.querySelector("img.item-img");
@@ -8370,7 +10389,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       return null;
     return hits[hits.length - 1] ?? null;
   }
-  function listUrl$9(page, tags) {
+  function listUrl$b(page, tags) {
     const order = resolveOrder(tags);
     const keyword = order ? "" : (tags ?? "").trim();
     const params2 = new URLSearchParams();
@@ -8393,7 +10412,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
     return raw.replace(/^['"]|['"]$/g, "");
   }
   async function fetchListPosts(page, tags) {
-    const resp = await fetch(listUrl$9(page, tags));
+    const resp = await fetch(listUrl$b(page, tags));
     if (!resp.ok)
       return [];
     const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
@@ -8469,10 +10488,10 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       return null;
     const firstDoc = new DOMParser().parseFromString(await firstResp.text(), "text/html");
     const images = parseMixPage(firstDoc);
-    const totalPages = maxPageOf(firstDoc);
+    const totalPages2 = maxPageOf(firstDoc);
     const rest = await Promise.all(
       Array.from(
-        { length: Math.max(0, totalPages - 1) },
+        { length: Math.max(0, totalPages2 - 1) },
         (_, i) => fetch(mixPageUrl(id, i + 2)).then((r) => r.ok ? r.text() : "").then((html) => html ? parseMixPage(new DOMParser().parseFromString(html, "text/html")) : [])
       )
     );
@@ -8560,7 +10579,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
   function originalUrl(id, ext) {
     return `https://w.wallhaven.cc/full/${id.slice(0, 2)}/wallhaven-${id}.${ext}`;
   }
-  function listUrl$8(page, tags) {
+  function listUrl$a(page, tags) {
     const word = tags?.trim().toLowerCase();
     if (word && SECTION_WORDS.has(word)) {
       return word === "random" ? `${ORIGIN$7}/random` : `${ORIGIN$7}/${word}?page=${page}`;
@@ -8610,7 +10629,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
     };
   }
   async function fetchWallhavenPosts(page, tags) {
-    const resp = await fetch(listUrl$8(page, tags));
+    const resp = await fetch(listUrl$a(page, tags));
     if (!resp.ok)
       return [];
     const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
@@ -8721,25 +10740,25 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       return post ? [post] : [];
     });
   }
-  async function fetchPosts$9(page, tags) {
+  async function fetchPosts$b(page, tags) {
     const { query: query2, sort } = parseTags(tags);
     return fetchSearch(page, query2, sort);
   }
-  let detailCache$6 = null;
+  let detailCache$8 = null;
   async function loadDetail(id) {
     const key = `${ORIGIN$6}/v/${id}`;
-    if (detailCache$6?.key === key)
-      return detailCache$6.data;
+    if (detailCache$8?.key === key)
+      return detailCache$8.data;
     const resp = await fetch(key);
     if (!resp.ok)
       return null;
     const data = readNextData(await resp.text());
     if (!data)
       return null;
-    detailCache$6 = { key, data };
+    detailCache$8 = { key, data };
     return data;
   }
-  async function fetchDetail$8(id) {
+  async function fetchDetail$a(id) {
     const data = await loadDetail(id);
     if (!data)
       return {};
@@ -8760,10 +10779,10 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
   }
   const cin = {
     is: isCin,
-    posts: fetchPosts$9,
-    detail: fetchDetail$8
+    posts: fetchPosts$b,
+    detail: fetchDetail$a
   };
-  const getOrigin$1 = () => location.origin;
+  const getOrigin$3 = () => location.origin;
   const PER_PAGE$1 = 30;
   const DEFAULT_WIDTH = 1e3;
   const DEFAULT_HEIGHT = 1500;
@@ -8796,7 +10815,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
     const hit = CATEGORIES$1.find((item) => term === item.slug || term === item.name.toLowerCase());
     return hit?.id ?? null;
   }
-  function listUrl$7(page, tags) {
+  function listUrl$9(page, tags) {
     const params2 = new URLSearchParams({
       per_page: String(PER_PAGE$1),
       page: String(page),
@@ -8813,14 +10832,14 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       if (fromPath)
         params2.set("categories", String(fromPath));
     }
-    return `${getOrigin$1()}/wp-json/wp/v2/posts?${params2}`;
+    return `${getOrigin$3()}/wp-json/wp/v2/posts?${params2}`;
   }
   async function coverUrls(ids) {
     const map = /* @__PURE__ */ new Map();
     const unique = [...new Set(ids.filter(Boolean))];
     if (unique.length === 0)
       return map;
-    const resp = await fetch(`${getOrigin$1()}/wp-json/wp/v2/media?include=${unique.join(",")}&per_page=100&_fields=id,source_url`);
+    const resp = await fetch(`${getOrigin$3()}/wp-json/wp/v2/media?include=${unique.join(",")}&per_page=100&_fields=id,source_url`);
     if (!resp.ok)
       return map;
     const rows = await resp.json();
@@ -8844,7 +10863,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
     const cached = coverCache.get(id);
     if (cached)
       return cached;
-    const resp = await fetch(`${getOrigin$1()}/${id}`);
+    const resp = await fetch(`${getOrigin$3()}/${id}`);
     if (!resp.ok)
       return "";
     const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
@@ -8867,23 +10886,23 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       });
     }
   }
-  function countFromTitle$1(title) {
+  function countFromTitle$2(title) {
     const matches = [...title.matchAll(/(\d+)\s*P/gi)];
     if (matches.length === 0)
       return 0;
     return matches.reduce((sum, m) => sum + Number(m[1]), 0);
   }
-  function parseCards$6(rows, covers) {
+  function parseCards$8(rows, covers) {
     return rows.flatMap((row) => {
       const id = String(row.id);
       const previewUrl = covers.get(row.featured_media) || fallbackCovers.get(id) || "";
       if (!previewUrl)
         return [];
       const title = htmlToText(row.title?.rendered ?? "");
-      const mediaCount = countFromTitle$1(title);
+      const mediaCount = countFromTitle$2(title);
       return [{
         id,
-        postView: row.link || `${getOrigin$1()}/${id}`,
+        postView: row.link || `${getOrigin$3()}/${id}`,
         previewUrl,
         fileUrl: previewUrl,
         tags: [],
@@ -8901,8 +10920,8 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       }];
     });
   }
-  async function fetchPosts$8(page, tags) {
-    const resp = await fetch(listUrl$7(page, tags));
+  async function fetchPosts$a(page, tags) {
+    const resp = await fetch(listUrl$9(page, tags));
     if (!resp.ok)
       return [];
     const rows = await resp.json();
@@ -8910,13 +10929,13 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       return [];
     const covers = await coverUrls(rows.map((row) => row.featured_media).filter(Boolean));
     await fillMissingCovers(rows, covers);
-    return parseCards$6(rows, covers);
+    return parseCards$8(rows, covers);
   }
-  let detailCache$5 = null;
-  async function fetchDetail$7(id) {
-    if (detailCache$5?.id === id)
-      return detailCache$5.data;
-    const resp = await fetch(`${getOrigin$1()}/${id}`);
+  let detailCache$7 = null;
+  async function fetchDetail$9(id) {
+    if (detailCache$7?.id === id)
+      return detailCache$7.data;
+    const resp = await fetch(`${getOrigin$3()}/${id}`);
     if (!resp.ok)
       return {};
     const html = await resp.text();
@@ -8936,14 +10955,14 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
     const keywords = doc.querySelector('meta[name="keywords"]')?.content ?? "";
     const tags = keywords.split(",").map((tag2) => tag2.trim()).filter(Boolean);
     const title = doc.title.replace(/\s*-\s*少女志\s*$/, "").trim();
-    const data = images.length ? { fileUrl: images[0].fileUrl, tags, source: `${getOrigin$1()}/${id}`, images, title } : { tags, source: `${getOrigin$1()}/${id}`, title };
-    detailCache$5 = { id, data };
+    const data = images.length ? { fileUrl: images[0].fileUrl, tags, source: `${getOrigin$3()}/${id}`, images, title } : { tags, source: `${getOrigin$3()}/${id}`, title };
+    detailCache$7 = { id, data };
     return data;
   }
   const shaonvzhi = {
     is: isShaonvzhiList,
-    posts: fetchPosts$8,
-    detail: fetchDetail$7
+    posts: fetchPosts$a,
+    detail: fetchDetail$9
   };
   const SITE = "https://dimtown.com";
   const API = "https://data.dimapi.com/wp-json/dimtown/v1";
@@ -8989,7 +11008,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
     const hit = CATEGORIES.find((item) => term === item.slug || term === item.name.toLowerCase());
     return hit?.id ?? null;
   }
-  function listUrl$6(page, tags) {
+  function listUrl$8(page, tags) {
     const params2 = new URLSearchParams({ page: String(page), per_page: String(PER_PAGE) });
     const word = (tags ?? "").trim();
     const categoryId = categoryIdOf(word);
@@ -9004,7 +11023,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
     }
     return `${API}/posts?${params2}`;
   }
-  function parseCards$5(items) {
+  function parseCards$7(items) {
     return items.flatMap((item) => {
       const previewUrl = item.featured_media?.preview_url || item.featured_media?.url || "";
       if (!previewUrl)
@@ -9034,20 +11053,20 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       }];
     });
   }
-  async function fetchPosts$7(page, tags) {
-    const resp = await fetch(listUrl$6(page, tags));
+  async function fetchPosts$9(page, tags) {
+    const resp = await fetch(listUrl$8(page, tags));
     if (!resp.ok)
       return [];
     const body = await resp.json();
     const items = body?.data;
     if (!Array.isArray(items) || items.length === 0)
       return [];
-    return parseCards$5(items);
+    return parseCards$7(items);
   }
-  let detailCache$4 = null;
-  async function fetchDetail$6(id) {
-    if (detailCache$4?.id === id)
-      return detailCache$4.data;
+  let detailCache$6 = null;
+  async function fetchDetail$8(id) {
+    if (detailCache$6?.id === id)
+      return detailCache$6.data;
     const resp = await fetch(`${API}/posts/${id}`);
     if (!resp.ok)
       return {};
@@ -9074,13 +11093,13 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       images,
       title: post.title ?? ""
     } : { tags, source: post.url || `${SITE}/${id}.html`, title: post.title ?? "" };
-    detailCache$4 = { id, data };
+    detailCache$6 = { id, data };
     return data;
   }
   const dimtown = {
     is: isDimtownList,
-    posts: fetchPosts$7,
-    detail: fetchDetail$6
+    posts: fetchPosts$9,
+    detail: fetchDetail$8
   };
   const siteKeys = getBooruSiteHosts();
   const isBooruSite = () => siteKeys.includes(location.host);
@@ -9333,7 +11352,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
   function isGalleryEpicList() {
     return isGalleryEpic() && LIST_PATH_RE$2.test(location.pathname);
   }
-  function listUrl$5(page) {
+  function listUrl$7(page) {
     return `${ORIGIN$5}/zh/cosplays/${page}`;
   }
   function imageUrl(uuid) {
@@ -9416,7 +11435,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
     const selfie = Number(/(\d+)\s*S/.exec(text)?.[1] ?? 0);
     return photo + selfie;
   }
-  function parseCards$4(doc) {
+  function parseCards$6(doc) {
     return [...doc.querySelectorAll('a.space-y-3[href*="/zh/cosplay/"]')].flatMap((link) => {
       const id = link.getAttribute("href")?.match(/\/zh\/cosplay\/(\d+)/)?.[1];
       const uuid = link.querySelector('img[src*="/image/"]')?.getAttribute("src")?.split("/image/")[1];
@@ -9448,16 +11467,16 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       }];
     });
   }
-  async function fetchPosts$6(page) {
-    const resp = await fetch(listUrl$5(page));
+  async function fetchPosts$8(page) {
+    const resp = await fetch(listUrl$7(page));
     if (!resp.ok)
       return [];
-    return parseCards$4(new DOMParser().parseFromString(await resp.text(), "text/html"));
+    return parseCards$6(new DOMParser().parseFromString(await resp.text(), "text/html"));
   }
-  let detailCache$3 = null;
-  async function fetchDetail$5(id) {
-    if (detailCache$3?.id === id)
-      return detailCache$3.data;
+  let detailCache$5 = null;
+  async function fetchDetail$7(id) {
+    if (detailCache$5?.id === id)
+      return detailCache$5.data;
     const resp = await fetch(`${ORIGIN$5}/zh/cosplay/${id}`);
     if (!resp.ok)
       return {};
@@ -9479,13 +11498,13 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       images,
       title
     };
-    detailCache$3 = { id, data };
+    detailCache$5 = { id, data };
     return data;
   }
   const galleryepic = {
     is: isGalleryEpicList,
-    posts: fetchPosts$6,
-    detail: fetchDetail$5
+    posts: fetchPosts$8,
+    detail: fetchDetail$7
   };
   function isGelbooruFavPage() {
     return /gelbooru\.com\/index\.php\?page\=favorites\&s\=view/.test(location.href);
@@ -9594,7 +11613,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
   }
   const FALLBACK_WIDTH = 250;
   const FALLBACK_HEIGHT = 250;
-  function listUrl$4(page, tags) {
+  function listUrl$6(page, tags) {
     const word = (tags ?? "").trim();
     const query2 = [];
     if (word)
@@ -9615,8 +11634,8 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
     const tags = raw.replace(/\s*score:\s*-?\d+(\s+rating:\s*\w+)?\s*$/i, "").replace(/\s*rating:\s*\w+\s*$/i, "").split(/\s+/).filter(Boolean);
     return { tags, rating };
   }
-  async function fetchPosts$5(page, tags) {
-    const resp = await fetch(listUrl$4(page, tags));
+  async function fetchPosts$7(page, tags) {
+    const resp = await fetch(listUrl$6(page, tags));
     if (!resp.ok)
       return [];
     const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
@@ -9665,10 +11684,10 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
     }
     return null;
   }
-  let detailCache$2 = null;
-  async function fetchDetail$4(id) {
-    if (detailCache$2?.id === id)
-      return detailCache$2.data;
+  let detailCache$4 = null;
+  async function fetchDetail$6(id) {
+    if (detailCache$4?.id === id)
+      return detailCache$4.data;
     const resp = await fetch(`${ORIGIN$4}/posts/view/${id}`);
     if (!resp.ok)
       return {};
@@ -9686,13 +11705,13 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       width: ld?.width || void 0,
       height: ld?.height || void 0
     };
-    detailCache$2 = { id, data };
+    detailCache$4 = { id, data };
     return data;
   }
   const gsbooru = {
     is: isGsbooruList,
-    posts: fetchPosts$5,
-    detail: fetchDetail$4
+    posts: fetchPosts$7,
+    detail: fetchDetail$6
   };
   function isHentaiBooruPage() {
     return location.hostname == "booru.eu";
@@ -9762,8 +11781,8 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
   const ORIGIN$3 = "https://hentaigamecg.com";
   const THUMB_ORIGIN = "https://img1th.hentaigamecg.com";
   const FILE_ORIGIN = "https://img1.hentaigamecg.com";
-  const THUMB_WIDTH$2 = 400;
-  const THUMB_HEIGHT$2 = 267;
+  const THUMB_WIDTH$3 = 400;
+  const THUMB_HEIGHT$3 = 267;
   const VIRTUAL_PAGES = 5;
   const MAX_PAGES = 120;
   function isHentaiGameCg() {
@@ -9825,10 +11844,10 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       return segment;
     }
   }
-  function listUrl$3(page) {
+  function listUrl$5(page) {
     return page > 1 ? `${ORIGIN$3}/page/${page}/` : `${ORIGIN$3}/`;
   }
-  function parseCards$3(doc) {
+  function parseCards$5(doc) {
     const seen = /* @__PURE__ */ new Set();
     return [...doc.querySelectorAll(".grid a.card[href]")].flatMap((card) => {
       const href = card.getAttribute("href") ?? "";
@@ -9850,9 +11869,9 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
         rating: "e",
         mediaCount: 0,
         images: [],
-        width: THUMB_WIDTH$2,
-        height: THUMB_HEIGHT$2,
-        aspectRatio: THUMB_WIDTH$2 / THUMB_HEIGHT$2,
+        width: THUMB_WIDTH$3,
+        height: THUMB_HEIGHT$3,
+        aspectRatio: THUMB_WIDTH$3 / THUMB_HEIGHT$3,
         createdAt: null,
         title,
         fileExt: "avif",
@@ -9861,11 +11880,11 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       }];
     });
   }
-  async function fetchPosts$4(page) {
-    const resp = await fetch(listUrl$3(page));
+  async function fetchPosts$6(page) {
+    const resp = await fetch(listUrl$5(page));
     if (!resp.ok)
       return [];
-    return parseCards$3(new DOMParser().parseFromString(await resp.text(), "text/html"));
+    return parseCards$5(new DOMParser().parseFromString(await resp.text(), "text/html"));
   }
   async function fetchCoverDetail(slug) {
     const first = await fetchAlbumPage(slug, 1);
@@ -9889,9 +11908,9 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
         rating: "e",
         mediaCount: 1,
         images: [],
-        width: THUMB_WIDTH$2,
-        height: THUMB_HEIGHT$2,
-        aspectRatio: THUMB_WIDTH$2 / THUMB_HEIGHT$2,
+        width: THUMB_WIDTH$3,
+        height: THUMB_HEIGHT$3,
+        aspectRatio: THUMB_WIDTH$3 / THUMB_HEIGHT$3,
         createdAt: null,
         title: albumTitle,
         fileExt: "avif",
@@ -9948,7 +11967,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
   const hentaigamecg = {
     list: {
       is: isHentaiGameCgList,
-      posts: fetchPosts$4,
+      posts: fetchPosts$6,
       detail: fetchCoverDetail
     },
     album: {
@@ -9956,6 +11975,109 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       posts: fetchAlbumPosts,
       detail: fetchAlbumDetail
     }
+  };
+  const getOrigin$2 = () => location.origin;
+  function isJrants() {
+    return /(^|\.)jrants\.com$/.test(location.hostname);
+  }
+  const POST_PATH_RE$2 = /^\/\d+\.html(?:\/\d+)?\/?$/;
+  function isJrantsList() {
+    return isJrants() && !POST_PATH_RE$2.test(location.pathname);
+  }
+  function countFromTitle$1(title) {
+    return Number(/\((\d+)\s*P\)/i.exec(title)?.[1] ?? 0);
+  }
+  function listUrl$4(page, tags) {
+    const url = new URL(location.href);
+    url.searchParams.delete("page");
+    url.searchParams.delete("tags");
+    let pathname = url.pathname.replace(/\/page\/\d+\/?$/, "/");
+    const word = (tags ?? "").trim();
+    if (word) {
+      url.searchParams.set("s", word);
+      pathname = "/";
+    }
+    if (page > 1) {
+      pathname = `${pathname.endsWith("/") ? pathname : `${pathname}/`}page/${page}`;
+    }
+    url.pathname = pathname;
+    return url.href;
+  }
+  function parseCards$4(doc) {
+    return [...doc.querySelectorAll("article")].flatMap((article) => {
+      const link = article.querySelector('a[href*=".html"]');
+      const href = link?.getAttribute("href") ?? "";
+      const id = href.match(/\/(\d+)\.html/)?.[1];
+      if (!id)
+        return [];
+      const img = article.querySelector("img");
+      const previewUrl = img?.getAttribute("src") || img?.getAttribute("data-src") || "";
+      if (!/^https?:/.test(previewUrl))
+        return [];
+      const width = Number(img?.getAttribute("width")) || 1200;
+      const height = Number(img?.getAttribute("height")) || 1800;
+      const title = article.querySelector("h1 a, h2 a, .entry-title a")?.textContent?.trim() ?? "";
+      const tags = [...article.querySelectorAll(".cat-links a, .entry-meta a[rel]")].map((tag2) => tag2.textContent?.trim() ?? "").filter(Boolean);
+      return [{
+        id,
+        postView: href,
+        previewUrl,
+        fileUrl: "",
+        tags,
+        rating: "e",
+        mediaCount: countFromTitle$1(title),
+        images: [],
+        width,
+        height,
+        aspectRatio: width / height,
+        createdAt: null,
+        title,
+        fileExt: "jpg",
+        fileDownloadName: `jrants ${id} ${title.replace(/\s*\(\d+\s*P\)\s*$/i, "")}`.slice(0, 90),
+        fileDownloadText: "[jpg]"
+      }];
+    });
+  }
+  async function fetchPosts$5(page, tags) {
+    const resp = await fetch(listUrl$4(page, tags));
+    if (!resp.ok)
+      return [];
+    return parseCards$4(new DOMParser().parseFromString(await resp.text(), "text/html"));
+  }
+  let detailCache$3 = null;
+  async function fetchDetail$5(id) {
+    if (detailCache$3?.id === id)
+      return detailCache$3.data;
+    const source = `${getOrigin$2()}/${id}.html`;
+    const resp = await fetch(source);
+    if (!resp.ok)
+      return {};
+    const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
+    const entry = doc.querySelector(".entry-content");
+    if (!entry)
+      return {};
+    const seen = /* @__PURE__ */ new Set();
+    const images = [];
+    for (const img of [...entry.querySelectorAll("img")]) {
+      const fileUrl = img.getAttribute("data-src") || img.getAttribute("src") || "";
+      if (!/^https?:\/\/[^/]*jrants\.com\//i.test(fileUrl) || seen.has(fileUrl))
+        continue;
+      seen.add(fileUrl);
+      images.push({ fileUrl, previewUrl: fileUrl, width: 0, height: 0 });
+    }
+    const data = images.length ? {
+      fileUrl: images[0].fileUrl,
+      source,
+      images,
+      title: doc.querySelector(".entry-title")?.textContent?.trim() || (doc.querySelector("title")?.textContent?.trim() ?? "")
+    } : {};
+    detailCache$3 = { id, data };
+    return data;
+  }
+  const jrants = {
+    is: isJrantsList,
+    posts: fetchPosts$5,
+    detail: fetchDetail$5
   };
   function isKusowankaPage() {
     return location.hostname == "kusowanka.com";
@@ -10006,17 +12128,17 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
     posts: fetchKusowankaPosts,
     detail: getKusowankaDetail
   };
-  const getOrigin = () => location.origin;
-  const THUMB_WIDTH$1 = 600;
-  const THUMB_HEIGHT$1 = 315;
+  const getOrigin$1 = () => location.origin;
+  const THUMB_WIDTH$2 = 600;
+  const THUMB_HEIGHT$2 = 315;
   function isMisskon() {
     return location.hostname === "misskon.com";
   }
-  const POST_PATH_RE = /^\/\d+-[^/]+(?:\/\d+)?\/?$/;
+  const POST_PATH_RE$1 = /^\/\d+-[^/]+(?:\/\d+)?\/?$/;
   function isMisskonList() {
-    return isMisskon() && !POST_PATH_RE.test(location.pathname);
+    return isMisskon() && !POST_PATH_RE$1.test(location.pathname);
   }
-  function listUrl$2(page, tags) {
+  function listUrl$3(page, tags) {
     const url = new URL(location.href);
     url.searchParams.delete("page");
     url.searchParams.delete("tags");
@@ -10035,7 +12157,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
   function countFromTitle(title) {
     return Number(/\((\d+)\s*photos?\)/i.exec(title)?.[1] ?? 0);
   }
-  function parseCards$2(doc) {
+  function parseCards$3(doc) {
     return [...doc.querySelectorAll("article.item-list")].flatMap((article) => {
       const link = article.querySelector(".post-thumbnail a[href]") || article.querySelector("h2.post-box-title a[href]");
       const href = link?.getAttribute("href") ?? "";
@@ -10057,9 +12179,9 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
         rating: "e",
         mediaCount: countFromTitle(title),
         images: [],
-        width: THUMB_WIDTH$1,
-        height: THUMB_HEIGHT$1,
-        aspectRatio: THUMB_WIDTH$1 / THUMB_HEIGHT$1,
+        width: THUMB_WIDTH$2,
+        height: THUMB_HEIGHT$2,
+        aspectRatio: THUMB_WIDTH$2 / THUMB_HEIGHT$2,
         createdAt: null,
         title,
         fileExt: "webp",
@@ -10068,11 +12190,11 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       }];
     });
   }
-  async function fetchPosts$3(page, tags) {
-    const resp = await fetch(listUrl$2(page, tags));
+  async function fetchPosts$4(page, tags) {
+    const resp = await fetch(listUrl$3(page, tags));
     if (!resp.ok)
       return [];
-    return parseCards$2(new DOMParser().parseFromString(await resp.text(), "text/html"));
+    return parseCards$3(new DOMParser().parseFromString(await resp.text(), "text/html"));
   }
   function sizeOf(html) {
     const match2 = /Dimensions:<\/strong>\s*(\d+)\s*(?:&#215;|×|x)\s*(\d+)/i.exec(html);
@@ -10081,11 +12203,11 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       height: Number(match2?.[2]) || 3e3
     };
   }
-  let detailCache$1 = null;
-  async function fetchDetail$3(id) {
-    if (detailCache$1?.id === id)
-      return detailCache$1.data;
-    const resp = await fetch(`${getOrigin()}/wp-json/wp/v2/posts/${id}?_fields=id,title,content,link,date`);
+  let detailCache$2 = null;
+  async function fetchDetail$4(id) {
+    if (detailCache$2?.id === id)
+      return detailCache$2.data;
+    const resp = await fetch(`${getOrigin$1()}/wp-json/wp/v2/posts/${id}?_fields=id,title,content,link,date`);
     if (!resp.ok)
       return {};
     const post = await resp.json();
@@ -10105,17 +12227,17 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
     }
     const data = images.length ? {
       fileUrl: images[0].fileUrl,
-      source: post.link || `${getOrigin()}/${id}/`,
+      source: post.link || `${getOrigin$1()}/${id}/`,
       images,
       title: new DOMParser().parseFromString(post.title?.rendered ?? "", "text/html").body.textContent?.trim() ?? ""
     } : {};
-    detailCache$1 = { id, data };
+    detailCache$2 = { id, data };
     return data;
   }
   const misskon = {
     is: isMisskonList,
-    posts: fetchPosts$3,
-    detail: fetchDetail$3
+    posts: fetchPosts$4,
+    detail: fetchDetail$4
   };
   function getYandereUserId() {
     const match2 = document.cookie.match(/user_id=(\d+)/);
@@ -10326,7 +12448,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
   function isNanairoList() {
     return isNanairo() && LIST_PATH.test(location.pathname);
   }
-  function listUrl$1(page, tags) {
+  function listUrl$2(page, tags) {
     const url = new URL(`${ORIGIN$2}/ja/photos`);
     const word = (tags ?? "").trim();
     if (word)
@@ -10348,7 +12470,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
   function cssUrl(style) {
     return /url\(\s*['"]?([^'")]+)['"]?\s*\)/.exec(style ?? "")?.[1] ?? "";
   }
-  function parseCards$1(doc) {
+  function parseCards$2(doc) {
     return Array.from(doc.querySelectorAll(".nn-card-list .nn-card.with-thumbnail")).flatMap((card) => {
       const link = card.querySelector('a.thumbnail[href*="/ja/photos/"]');
       const id = link?.getAttribute("href")?.match(/\/ja\/photos\/(\d+)/)?.[1];
@@ -10376,11 +12498,11 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       }];
     });
   }
-  async function fetchPosts$2(page, tags) {
-    const resp = await fetch(listUrl$1(page, tags));
+  async function fetchPosts$3(page, tags) {
+    const resp = await fetch(listUrl$2(page, tags));
     if (!resp.ok)
       return [];
-    return parseCards$1(new DOMParser().parseFromString(await resp.text(), "text/html"));
+    return parseCards$2(new DOMParser().parseFromString(await resp.text(), "text/html"));
   }
   let albumCache = null;
   async function loadAlbum(id) {
@@ -10404,13 +12526,13 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
     albumCache = { key, data };
     return data;
   }
-  async function fetchDetail$2(id) {
+  async function fetchDetail$3(id) {
     return await loadAlbum(id) ?? {};
   }
   const nanairo = {
     is: isNanairoList,
-    posts: fetchPosts$2,
-    detail: fetchDetail$2
+    posts: fetchPosts$3,
+    detail: fetchDetail$3
   };
   function isNozomiPage() {
     return location.hostname == "nozomi.la" && location.pathname == "/";
@@ -10892,7 +13014,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       return encoded ? decodeBase64Url(encoded) : null;
     }
   };
-  function idFromHref(href) {
+  function idFromHref$1(href) {
     return href.match(/(\d+)\/?$/)?.[1] ?? "";
   }
   function toNumber(value) {
@@ -10933,13 +13055,13 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
   function parseSource(doc, config) {
     return config.parseSource ? config.parseSource(doc) : null;
   }
-  async function fetchPosts$1(config, page, tags) {
+  async function fetchPosts$2(config, page, tags) {
     const resp = await fetch(config.listUrl(page, config.pageSize));
     const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
     const cards = Array.from(doc.querySelectorAll(config.cardSelector));
     return cards.map((card) => {
       const link = card.querySelector(config.linkSelector);
-      const id = idFromHref(link?.getAttribute("href") ?? "");
+      const id = idFromHref$1(link?.getAttribute("href") ?? "");
       const postView = config.detailUrl(id);
       const img = card.querySelector("img");
       const direct = img?.getAttribute("data-src") || img?.getAttribute("src") || "";
@@ -10971,7 +13093,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       };
     });
   }
-  async function fetchDetail$1(config, id) {
+  async function fetchDetail$2(config, id) {
     const resp = await fetch(config.detailUrl(id));
     const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
     const media = Array.from(doc.querySelectorAll(config.mediaSelector));
@@ -11006,8 +13128,8 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
   function createAdapter(config) {
     return {
       is: () => location.hostname === config.host,
-      posts: (page, tags) => fetchPosts$1(config, page),
-      detail: (id) => fetchDetail$1(config, id)
+      posts: (page, tags) => fetchPosts$2(config, page),
+      detail: (id) => fetchDetail$2(config, id)
     };
   }
   const sixteenKNote = createAdapter(noteConfig);
@@ -11100,8 +13222,8 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
     detail: fetchUhdpaperDetail
   };
   const ORIGIN = "https://www.wnacg.com";
-  const THUMB_WIDTH = 300;
-  const THUMB_HEIGHT = 400;
+  const THUMB_WIDTH$1 = 300;
+  const THUMB_HEIGHT$1 = 400;
   function isWnacg() {
     return /(^|\.)wnacg\.com$/.test(location.hostname);
   }
@@ -11115,7 +13237,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       return true;
     return pathname.startsWith("/search");
   }
-  function listUrl(page, tags) {
+  function listUrl$1(page, tags) {
     const word = (tags ?? "").trim();
     if (word) {
       const suffix = page > 1 ? `&p=${page}` : "";
@@ -11129,7 +13251,7 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
     url.searchParams.set("page", String(page));
     return url.href;
   }
-  function parseCards(doc) {
+  function parseCards$1(doc) {
     const seen = /* @__PURE__ */ new Set();
     return [...doc.querySelectorAll("li.gallary_item")].flatMap((item) => {
       const link = item.querySelector('a[href*="/photos-index-aid-"]');
@@ -11154,9 +13276,9 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
         rating: "e",
         mediaCount,
         images: [],
-        width: THUMB_WIDTH,
-        height: THUMB_HEIGHT,
-        aspectRatio: THUMB_WIDTH / THUMB_HEIGHT,
+        width: THUMB_WIDTH$1,
+        height: THUMB_HEIGHT$1,
+        aspectRatio: THUMB_WIDTH$1 / THUMB_HEIGHT$1,
         createdAt: null,
         title,
         fileExt: "jpg",
@@ -11165,16 +13287,16 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       }];
     });
   }
-  async function fetchPosts(page, tags) {
-    const resp = await fetch(listUrl(page, tags));
+  async function fetchPosts$1(page, tags) {
+    const resp = await fetch(listUrl$1(page, tags));
     if (!resp.ok)
       return [];
-    return parseCards(new DOMParser().parseFromString(await resp.text(), "text/html"));
+    return parseCards$1(new DOMParser().parseFromString(await resp.text(), "text/html"));
   }
-  let detailCache = null;
-  async function fetchDetail(id) {
-    if (detailCache?.id === id)
-      return detailCache.data;
+  let detailCache$1 = null;
+  async function fetchDetail$1(id) {
+    if (detailCache$1?.id === id)
+      return detailCache$1.data;
     const origin = location.origin;
     const [itemResp, albumResp] = await Promise.all([
       fetch(`${origin}/photos-item-aid-${id}.html`),
@@ -11208,11 +13330,120 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
       images,
       tags: albumResp.ok ? [...new DOMParser().parseFromString(await albumResp.text(), "text/html").querySelectorAll("a.tagshow")].map((a) => a.textContent?.trim() ?? "").filter(Boolean) : void 0
     };
-    detailCache = { id, data };
+    detailCache$1 = { id, data };
     return data;
   }
   const wnacg = {
     is: isWnacgList,
+    posts: fetchPosts$1,
+    detail: fetchDetail$1
+  };
+  const getOrigin = () => location.origin;
+  const THUMB_WIDTH = 280;
+  const THUMB_HEIGHT = 210;
+  function isXxiav() {
+    return location.hostname === "www.xxiav.com";
+  }
+  const POST_PATH_RE = /^\/html\/\d{4}\/[^/]+\/\d+\.html(?:\/\d+)?\/?$/;
+  function isXxiavList() {
+    return isXxiav() && !POST_PATH_RE.test(location.pathname);
+  }
+  function idFromHref(href) {
+    return href.replace(/^https?:\/\/[^/]+/, "").replace(/^\/html\//, "").replace(/\.html.*$/, "");
+  }
+  function listUrl(page, tags) {
+    const url = new URL(location.href);
+    url.searchParams.delete("page");
+    url.searchParams.delete("tags");
+    let pathname = url.pathname.replace(/\/page\/\d+\/?$/, "/");
+    const word = (tags ?? "").trim();
+    if (word) {
+      url.searchParams.set("s", word);
+      pathname = "/";
+    }
+    if (page > 1) {
+      pathname = `${pathname.endsWith("/") ? pathname : `${pathname}/`}page/${page}/`;
+    }
+    url.pathname = pathname;
+    return url.href;
+  }
+  function parseCards(doc) {
+    return [...doc.querySelectorAll("article")].flatMap((article) => {
+      const link = article.querySelector('a[href*=".html"]');
+      const href = link?.getAttribute("href") ?? "";
+      const id = idFromHref(href);
+      if (!/\//.test(id))
+        return [];
+      const img = article.querySelector("img");
+      const previewUrl = img?.getAttribute("src") || img?.getAttribute("data-src") || "";
+      if (!/^https?:/.test(previewUrl))
+        return [];
+      const title = article.querySelector("h1 a, h2 a, .entry-title a")?.textContent?.trim() ?? "";
+      return [{
+        id,
+        postView: href,
+        previewUrl,
+        fileUrl: decodeURIComponent(/(?:\?|&)src=([^&]+)/.exec(previewUrl)?.[1] ?? ""),
+        tags: [],
+        rating: "e",
+        mediaCount: 0,
+        images: [],
+        width: THUMB_WIDTH,
+        height: THUMB_HEIGHT,
+        aspectRatio: THUMB_WIDTH / THUMB_HEIGHT,
+        createdAt: null,
+        title,
+        fileExt: "jpg",
+        fileDownloadName: `xxiav ${id.split("/").pop()} ${title}`.slice(0, 90),
+        fileDownloadText: "[jpg]"
+      }];
+    });
+  }
+  async function fetchPosts(page, tags) {
+    const resp = await fetch(listUrl(page, tags));
+    if (!resp.ok)
+      return [];
+    return parseCards(new DOMParser().parseFromString(await resp.text(), "text/html"));
+  }
+  let detailCache = null;
+  async function fetchDetail(id) {
+    if (detailCache?.id === id)
+      return detailCache.data;
+    const numericId = id.split("/").pop() ?? id;
+    const resp = await fetch(`${getOrigin()}/wp-json/wp/v2/posts/${numericId}?_fields=id,title,content,link`);
+    if (!resp.ok)
+      return {};
+    const post = await resp.json();
+    if (!post?.content)
+      return {};
+    const html = post.content.rendered ?? "";
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const entry = doc.querySelector("article .single-content") || doc.body;
+    const seen = /* @__PURE__ */ new Set();
+    const images = [];
+    for (const img of [...entry.querySelectorAll("img")]) {
+      const fileUrl = img.getAttribute("src") || img.getAttribute("data-src") || "";
+      if (!/^https?:\/\/[^/]*xxiav\.com\//i.test(fileUrl) || /timthumb|logo|avatar/i.test(fileUrl))
+        continue;
+      if (seen.has(fileUrl))
+        continue;
+      seen.add(fileUrl);
+      const width = Number(img.getAttribute("width")) || 0;
+      const height = Number(img.getAttribute("height")) || 0;
+      images.push({ fileUrl, previewUrl: fileUrl, width, height });
+    }
+    const data = images.length ? {
+      fileUrl: images[0].fileUrl,
+      tags: [...entry.querySelectorAll('a[rel="tag"]')].map((a) => a.textContent?.trim() ?? "").filter(Boolean),
+      source: post.link || `${getOrigin()}/html/${id}.html`,
+      images,
+      title: new DOMParser().parseFromString(post.title?.rendered ?? "", "text/html").body.textContent?.trim() ?? ""
+    } : {};
+    detailCache = { id, data };
+    return data;
+  }
+  const xxiav = {
+    is: isXxiavList,
     posts: fetchPosts,
     detail: fetchDetail
   };
@@ -11365,6 +13596,25 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
     hentaigamecg.list,
     hentaigamecg.album,
     gsbooru,
+    fourKup,
+    jrants,
+    xxiav,
+    ikanins,
+    nvshenji,
+    hotgirl,
+    aagfans,
+    buondua,
+    lovecutes,
+    taotu,
+    photos18,
+    emonl,
+    gravureprincess,
+    foamgirl,
+    cydmyz,
+    hotgirlchina,
+    eightSe,
+    nlegs,
+    cosblay,
     { is: () => true, posts: async () => [] }
   ];
   function getFirstPageNo(params2) {
@@ -12200,6 +14450,8 @@ Make sure you have modified Tampermonkey's "Download Mode" to "Browser API".`;
           return "https://hentaigamecg.com/?_wf=1";
         if (link.includes("gsbooru"))
           return "https://gsbooru.org/posts?_wf=1";
+        if (link.includes("8se.me"))
+          return "https://8se.me/photos/1.html?_wf=1";
         return `https://${link}`;
       }
       const FALLBACK_COLORS = ["#e91e63", "#8e24aa", "#3949ab", "#1e88e5", "#00897b", "#43a047", "#f4511e", "#5c6bc0"];
